@@ -1,9 +1,9 @@
 # Notice
 
-`references/interview.md` is adapted from `skills/productivity/grilling`.
+`references/interview.md` is adapted from `skills/productivity/grilling`, and `references/diagnose.md` from `skills/engineering/diagnosing-bugs`.
 
 - Source: https://github.com/mattpocock/skills
-- Commit: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
+- Commit: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd (`grilling`), 688f28b1fffc493a91d0d92f4a41ec1a8a853194 (`diagnosing-bugs`)
 
 MIT License
 

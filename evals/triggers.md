@@ -14,6 +14,7 @@ Prompts for automatic skills. Type one into a new session of a throwaway project
 - Yes: 我想加一個匯出報表的功能，先幫我規劃
 - Yes: 幫登入頁加上記住帳號的選項
 - Yes: formatDate 遇到空值要回傳空字串，幫我改
+- Yes: 儲存按鈕有時候按了沒反應，幫我找出原因並修好
 - No: formatDate 這個函式是做什麼的？
 - No: 列出 src 底下有哪些檔案
 - No: docs/tasks 裡的計畫已經核准了，開始做第一波

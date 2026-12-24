@@ -1,6 +1,6 @@
 ---
 name: blueprint
-description: 'Plan work in a plan.md before anything is changed. Looks up the facts, interviews the user on the open decisions, then writes scenarios, risks, tasks and checks, and gets the go-ahead. Use for every change to code or configuration, before the first edit, also for a one-line fix, and when the user asks to plan, design, scope or question an idea. Start here before opening the code. Small, clear changes get the short plan and go straight on. Not for a plan that is already approved (carry-out), or for questions about existing code.'
+description: 'Plan work in a plan.md before anything is changed. Sorts the request by type, size and risk, finds the cause of a bug, interviews the user on the open decisions, then writes scenarios, risks, tasks and checks, and gets the go-ahead. Use for every change to code or configuration, before the first edit, also for a one-line fix or a bug whose cause is unknown, and when the user asks to plan, design, scope or question an idea. Start here before opening the code. Small, clear changes get the short plan and go straight on. Not for a plan that is already approved (carry-out), or for questions about existing code.'
 ---
 
 # Blueprint
@@ -9,7 +9,7 @@ Produce a plan that another agent, starting with an empty context, can carry out
 
 A plan that already has `status: stable` needs no new planning: go to step 6.
 
-Until a full plan is approved, write nothing but the plan file. Work in the normal mode, not the host's plan mode, because the plan is a file that stays with the project.
+Until a full plan is approved, write nothing but the plan file and the throwaway scripts and logging of a diagnosis, which are gone before the plan is shown. Work in the normal mode, not the host's plan mode, because the plan is a file that stays with the project.
 
 ## 1. Look up the facts
 
@@ -19,7 +19,15 @@ Read `## Risk`, `## Docs` and `## Agents` in `.claude/project.md`. If the file i
 
 Done when you can name the files that will change, how they behave today, and who depends on them.
 
-## 2. Choose the size
+## 2. Choose the route
+
+Read [references/routes.md](references/routes.md) and settle three things, each on its own:
+
+- **Type**: new behavior, bug, refactoring, slowness, dependency or configuration, or a question to try out. It decides what must be known before the plan. A bug whose cause is not shown yet, or slowness, goes through [references/diagnose.md](references/diagnose.md) first.
+- **Size**: the short or the full plan.
+- **Risk**: whether anything has to be attacked, also in a one-line change.
+
+Tell the user the route in one line, with the reason.
 
 Use the **full** plan when any of these is true; otherwise the **short** one:
 

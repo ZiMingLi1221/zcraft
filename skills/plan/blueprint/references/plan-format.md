@@ -57,9 +57,9 @@ A check that passes before and after the change proves an `unchanged` scenario o
 
 - `Branch`: the name, following the project's pattern.
 - `PRs`: one item per pull request, with its task IDs and `(here)` or `(separate session)`. Use a separate session only when the work has its own branch, shares no files, does not wait for results from here, and the user agrees. It then gets its own `plan.md`.
-- `Attack`: the behavior or module that someone who did not write the change tries to break once the checks pass, or `none (<reason>)`. Name targets when any of these holds:
+- `Attack`: the behavior or module that someone who did not write the change tries to break once the checks pass, or `none (<reason>)`, where the reason says why no condition below holds. That the change is small is not a reason. Name targets when any of these holds:
   - it cannot be undone
-  - it decides who is signed in, or who may see or do what
+  - it decides who is signed in, or who may see or do what; this includes a bug that showed someone data that was not theirs
   - it handles untrusted content, such as AI answers, uploads or raw HTML
   - several modules share the changed code
   - its result depends on timing, such as streams, repeated clicks or switching accounts
