@@ -1,0 +1,37 @@
+{
+  "name": "workflow-skills",
+  "description": "Portable agent skills for planning, building, documenting and explaining work in any project",
+  "owner": { "name": "Repository owner" },
+  "plugins": [
+    {
+      "name": "setup",
+      "description": "Prepare a project: its values and its rules",
+      "source": "./",
+      "skills": ["./skills/setup/setup-project", "./skills/setup/create-project-rules", "./skills/setup/maintain-project-rules"]
+    },
+    {
+      "name": "plan",
+      "description": "Agree on the work before changing anything",
+      "source": "./",
+      "skills": ["./skills/plan/blueprint"]
+    },
+    {
+      "name": "build",
+      "description": "Make and commit the change",
+      "source": "./",
+      "skills": ["./skills/build/git-commit"]
+    },
+    {
+      "name": "docs",
+      "description": "Internal project documents",
+      "source": "./",
+      "skills": ["./skills/docs/okf-docs"]
+    },
+    {
+      "name": "explain",
+      "description": "Explanations that lead to a decision",
+      "source": "./",
+      "skills": ["./skills/explain/unravel"]
+    }
+  ]
+}

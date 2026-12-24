@@ -1,0 +1,4 @@
+node_modules/
+
+# Private names that must never appear in a skill
+scripts/private-names.txt
