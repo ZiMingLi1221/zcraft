@@ -74,7 +74,7 @@ generated: { by: "claude/opus", at: "2026-12-25T03:01:03+08:00" }
 
 | 技能 | 必須包含 | 可參考 |
 | --- | --- | --- |
-| `carry-out` | 證明規則放 `references/proof.md`、攻擊規則放 `references/attack.md`（見下方）；每波檢查照 `blueprint` 第 6 步第 3 點搬過去（主對話直接跑，不另派代理）；沒有子代理時依序做；任務失敗重派一次，再失敗就照內附的除錯步驟；結論分「已證實、未證實、無法判定」，無法判定不算通過；攻擊後呼叫 `agent-code-review`，再呼叫 `write-pr`，審查格式與 PR 骨架都不自己另寫；差異寫進 PR 和 `report.md`；合併要使用者同意 | mattpocock `implement-spec`；pstack `figure-it-out` |
+| `carry-out` | 證明規則放 `references/proof.md`、攻擊規則放 `references/attack.md`（見下方）；每波檢查照 `blueprint` 第 6 步第 3 點搬過去（主對話直接跑，不另派代理）；沒有子代理時依序做；任務失敗重派一次，再失敗就照內附的除錯步驟；結論分「已證實、未證實、無法判定」，無法判定不算通過；攻擊後呼叫 `agent-code-review`，再呼叫 `write-pr`，審查格式與 PR 骨架都不自己另寫；差異寫進 PR 和 `report.md`；推送 PR 後自己盯 CI 與審查並回報（見下方）；合併要使用者同意 | mattpocock `implement-spec`；pstack `figure-it-out` |
 | `wrap-up` | 用 PR 狀態確認已合併，不只看本機分支；工作樹清單從 git 取得；有未提交內容就停下來問；先列確切名稱、問一次再刪，`project.md` 已授權才直接刪；合併後的指令讀 `project.md` | pstack `worktree-cleanup` |
 | `release` | 每一關：做什麼、怎樣算過、沒過怎麼辦；沒有 Release 設定就停下來問；tag 用過不重用；發布後把修正帶回主線 | Keep a Changelog、SemVer |
 
@@ -101,6 +101,29 @@ generated: { by: "claude/opus", at: "2026-12-25T03:01:03+08:00" }
   - 代理填到 Expected，Status 和 Action 由主對話填。
   - `fix`：正確行為沒有爭議；`ask`：要使用者選；`follow-up`：改動前就有；`none`：重現不出來。
   - 最後列 Cleared 和 Unproven。
+
+`carry-out` 推送 PR 後的監看與回報（使用者決定，2026-12-25）：
+
+- 開 PR 或推送新提交後，自己等 CI 與 Code Review 的結果並回報，不用使用者來問。放 `references/watch-pr.md`。
+- 怎麼等：
+  - 工具有 PR 監看功能就用它；沒有就在背景執行 `gh pr checks <編號> --watch`，結束時會叫醒對話。沒有任何機制會叫醒時，不能說「監控中」。
+  - 剛推送時可能還沒有檢查，要隔一下再查，不能當成沒有 CI 或已通過。
+  - CI 結束後再確認審查有沒有出來。審查被略過、沒觸發或沒有留言，都要查原因並寫明，不算通過。
+  - 只採用這次推送的提交的結果，審查留言還要核對作者。
+  - 要有等待上限；到了就回報目前狀態與還沒完成的項目。
+- 回報先寫總結與提交編號，再分類，沒有內容的類別寫「無」：
+
+| 類別 | 每項要寫 |
+| --- | --- |
+| CI 沒過 | 哪個檢查、錯誤訊息；是這次改壞的、改動前就有的，還是環境問題，附判斷依據 |
+| Code Review：合併前要處理 | 發生什麼、怎麼觸發、根因、影響與同類位置、怎麼修 |
+| Code Review：小問題 | 問題與建議，不擋合併 |
+| 改動前就有的問題 | 問題與位置，建議另外處理 |
+| 沒跑、被略過或驗證不到 | 哪一項、原因、怎麼補 |
+
+- 等級沿用專案審查報告的名稱，例如「必修、應修、建議」，不改寫成別的。審查用 `agent-code-review` 格式時就是 `important`、`nit`、`pre-existing`。
+- 審查提出的問題先對照程式查證，再寫修法；不同意時寫出理由，不照單全收。
+- 回報後停下來問要修哪些。使用者已經說過修到好為止，或 `project.md` 已授權時才直接修；修完推送後重新等一輪，輪數上限照 `project.md`。合併仍要使用者同意。
 
 寫好 `carry-out` 時，把 `blueprint` 結尾「還沒攻擊」那句改掉。
 
