@@ -29,6 +29,7 @@ Reasons and conventions belong in `.claude/rules/`.
 - Pull request template: <path>
 - Required checks: <CI jobs that must pass>
 - Reviewer: <person, team or automation, and how many rounds>
+- Auto-fix: <on | off, default on: fix, commit and push on an open pull request until it is clean>
 
 ## Release
 

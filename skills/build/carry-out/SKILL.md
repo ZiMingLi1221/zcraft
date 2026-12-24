@@ -1,6 +1,6 @@
 ---
 name: carry-out
-description: 'Carry out an approved plan.md: build it wave by wave, prove every scenario, have the risky parts attacked, open the pull request, then watch CI and code review and report what they found. Use when the user says a plan is approved, to start, continue or resume it ("start wave 1"), to finish the tasks that are left, or to follow up on its pull request. Start here before opening the plan or the code. Not for work without a plan (blueprint), or for reviewing a change on its own (agent-code-review).'
+description: 'Carry out an approved plan.md: build it wave by wave, prove every scenario, have the risky parts attacked, open the pull request, then keep fixing what CI and code review find until it can be merged. Use when the user says a plan is approved, to start, continue or resume it ("start wave 1"), to finish the tasks that are left, or to follow up on its pull request. Start here before opening the plan or the code. Not for work without a plan (blueprint), or for reviewing a change on its own (agent-code-review).'
 ---
 
 # Carry out a plan
@@ -49,9 +49,9 @@ Otherwise call the Skill tool with "agent-code-review"; if it is not installed, 
 
 ## 6. Open the pull request
 
-Call the Skill tool with "write-pr"; if it is not installed, write what changed, the evidence for each scenario, the attack, the risk and what is not verified. Pushing and opening need the user's word, or `Allowed without asking`.
+Call the Skill tool with "write-pr"; if it is not installed, write what changed, the evidence for each scenario, the attack, the risk and what is not verified. Pushing and opening need the user's word, or `Allowed without asking`. When you ask, say that Auto-fix is on by default: after the push you fix, commit and push on your own until the pull request is clean, unless the user says no.
 
-After every push, follow [references/watch-pr.md](references/watch-pr.md): wait for CI and the review without being asked, report both by category, and check again before a merge. Merging needs the user's approval each time.
+Then follow [references/watch-pr.md](references/watch-pr.md): turn on Auto-fix, wait for CI and the review, fix what is confirmed, report by category, and check again before a merge. Merging needs the user's approval each time.
 
 ## 7. Report
 
