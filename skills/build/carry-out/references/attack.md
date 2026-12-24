@@ -10,7 +10,7 @@ Tests show that the change does what its author thought of. An attack looks for 
 
 Fill in [../assets/attack-brief.md](../assets/attack-brief.md) and give it to one new subagent with the same model as the main session. Do not give it `plan.md`: Design and Decisions are the author's reasons, and they lead to the same blind spots.
 
-Without subagents, ask the user for a new session with the brief. If that is not possible, record the attack as `not run`. Doing it yourself does not replace it.
+Only when the tool has no subagents, ask the user for a new session with the brief. If that is not possible, record the attack as `not run`. Doing it yourself does not replace it.
 
 ## Angles
 

@@ -22,7 +22,7 @@ A test that was changed, deleted or skipped needs the scenario that calls for it
 
 ## Other methods
 
-- **Browser**: clicks, menus, focus, dragging and layout are tried with real input in the running app. A call to `.click()` in a test does not show that a person can click. Keep a screenshot.
+- **Browser**: clicks, menus, focus, dragging and layout are tried with real input in the running app. If the project has its own skill or script for driving the app, follow it. A call to `.click()` in a test does not show that a person can click. Keep a screenshot.
 - **Human**: stays `not run` until the user confirms it. Say exactly what to look at.
 
 ## Conclusions

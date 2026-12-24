@@ -27,9 +27,9 @@ Run the checks once before changing anything, so that failures that were already
    - Use the read-only form, and go on after a failure, so that one pass shows every problem.
    - A run that found no tests, or skipped the ones that matter, has not passed.
    - Go on only when everything passes, or when the same failure was there before this work and is reported.
-5. **Tick and commit.** Tick the finished tasks. Call the Skill tool with "git-commit"; if it is not installed, make one Conventional Commit per logical change.
+5. **Tick and commit.** Tick the finished tasks. Call the Skill tool with "git-commit"; if it is not installed, make one Conventional Commit per logical change. A local commit on the work branch is part of the plan and needs no question, whatever `Allowed without asking` says.
 
-**When a task fails**, send it back once with the exact error. If it fails again, take it over: reproduce it with one command, write down the possible causes, test them one at a time, and fix the cause where all callers pass. After three failed attempts, stop and tell the user what is known.
+**When a task fails**, send it back once with the exact error. If it fails again, take it over: reproduce it with one command, write down the possible causes, test them one at a time, and fix the cause where all callers pass. When the failed fixes share an assumption, write it down and test it before the next one. After three failed attempts, stop and tell the user what is known.
 
 **When something turns out different**, add a record to the plan that names what it replaces, before going on. A change to Goal, Non-goals, Scenarios or Decisions needs the user's approval again.
 
@@ -39,7 +39,7 @@ Run every check under Verification by the rules in [references/proof.md](referen
 
 ## 4. Have it attacked
 
-When `Attack` names targets, follow [references/attack.md](references/attack.md) once the proof is committed. With `none`, go on.
+When `Attack` names targets, read [references/attack.md](references/attack.md) once the proof is committed, and start a new subagent with the brief. Carrying out the plan includes this subagent, for a short plan too, so start it without asking. Trying to break the change yourself is not an attack: whoever wrote it has the same blind spots. With `none`, go on.
 
 ## 5. Have it reviewed
 
