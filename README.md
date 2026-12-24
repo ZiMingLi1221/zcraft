@@ -120,7 +120,7 @@ npx skills@latest add ZiMingLi1221/zcraft -a <agent>
 
 ## 維護
 
-想改 zcraft 本身，先看 [AGENTS.md](AGENTS.md)。每一版改了什麼在[更新日誌](CHANGELOG.md)，發現技能有問題就照 [Issue 規則與格式](docs/issue-format.md)記下來。改完執行：
+發現問題或想改 zcraft 本身，從 [CONTRIBUTING.md](CONTRIBUTING.md) 開始。每一版改了什麼在[更新日誌](CHANGELOG.md)。改完執行：
 
 ```bash
 node scripts/check-skills.mjs

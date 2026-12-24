@@ -44,6 +44,7 @@ A skill holds procedure. Project facts live in the project that installs it, so 
 | Description | `evals/triggers.md`, then try the examples again |
 | What a skill does, asks or leaves behind | Its section and diagram in `docs/guide/`, written for the person using it |
 | Issue format | `docs/issue-format.md` and the templates in `.github/ISSUE_TEMPLATE/` |
+| These steps | `CONTRIBUTING.md`, the short version for people |
 | `project.md` heading | Every skill that reads it |
 | `plan.md` format | `plan-format.md`, both skeletons and `check-plan.mjs` in `blueprint` |
 | `rule-format.md` | Both copies, in `create-project-rules` and `maintain-project-rules` |

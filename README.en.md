@@ -29,7 +29,7 @@
 
 Hi, this is zcraft: the way I work with AI on code, packed into a set of skills you can install in any project.
 
-The guide, the changelog and the issue format are written in Traditional Chinese. The skills themselves answer in your language.
+The guide, the changelog and the contributing pages are written in Traditional Chinese. The skills themselves answer in your language.
 
 ## Why it exists
 
@@ -122,7 +122,7 @@ Good skills maintained by others. zcraft works without them. The full list is in
 
 ## Maintaining
 
-To change zcraft itself, start with [AGENTS.md](AGENTS.md). The [changelog](CHANGELOG.md) says what each version changed, and problems are recorded by the [issue format](docs/issue-format.md). After a change, run:
+To report a problem or change zcraft itself, start with [CONTRIBUTING.md](CONTRIBUTING.md). The [changelog](CHANGELOG.md) says what each version changed. After a change, run:
 
 ```bash
 node scripts/check-skills.mjs
