@@ -82,7 +82,7 @@ npx skills@latest remove <技能名稱> -a claude-code
 
 ## 維護
 
-規則與流程在 [AGENTS.md](AGENTS.md)，每一版的差別在 [CHANGELOG.md](CHANGELOG.md)。修改後執行：
+規則與流程在 [AGENTS.md](AGENTS.md)，每一版的差別在 [CHANGELOG.md](CHANGELOG.md)，發現技能有問題時照 [Issue 規則與格式](docs/issue-format.md)記錄。修改後執行：
 
 ```bash
 node scripts/check-skills.mjs

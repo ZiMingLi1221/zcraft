@@ -41,11 +41,12 @@ A skill holds procedure. Project facts live in the project that installs it, so 
 | Anything a user of the skills would notice | `CHANGELOG.md`, under `[未發布]` |
 | Add, rename or remove a skill | `.claude-plugin/marketplace.json`, `README.md`, `evals/triggers.md`, the list above, every skill that calls it |
 | Description | `evals/triggers.md`, then try the examples again |
+| Issue format | `docs/issue-format.md` and the templates in `.github/ISSUE_TEMPLATE/` |
 | `project.md` heading | Every skill that reads it |
 | `plan.md` format | `plan-format.md`, both skeletons and `check-plan.mjs` in `blueprint` |
 | `rule-format.md` | Both copies, in `create-project-rules` and `maintain-project-rules` |
 
-1. Start from a run that went wrong or a repeated correction. Fix it with a script or check when one can catch it; otherwise change the text, and remove what it replaces.
+1. Start from a run that went wrong or a repeated correction. Unless it is fixed on the spot, record it as an issue by [docs/issue-format.md](docs/issue-format.md); show the text to the user before posting it. Fix it with a script or check when one can catch it; otherwise change the text, and remove what it replaces.
 2. Update the files in the table, then run `node scripts/check-skills.mjs`.
 3. Try the skill once in a throwaway project, without `-g`: a global install overrides same-named skills in every project.
 4. Commit as `<type>(<skill>): <subject>`, no AI attribution, with the changelog entry in the same commit. Pushing or creating a remote needs the user's approval.
