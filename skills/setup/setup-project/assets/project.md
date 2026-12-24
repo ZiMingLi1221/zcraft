@@ -22,7 +22,7 @@ Reasons and conventions belong in `.claude/rules/`.
 - Merge method: <merge | squash | rebase>
 - Worktrees: <command and folder>
 - After a merge: <commands to run on the base branch>
-- Allowed without asking: <any of push, merge, delete merged branches>
+- Allowed without asking: <any of push, delete merged branches>
 
 ## Review
 

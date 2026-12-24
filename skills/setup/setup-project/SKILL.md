@@ -37,7 +37,7 @@ Ask one question at a time, only for lines the project could not answer. Give th
 
 Two lines always need the user, because the project cannot answer them:
 
-- **Allowed without asking**: which of push, merge into the base branch, and deleting merged branches the skills may do on their own. Recommend `none`.
+- **Allowed without asking**: which of push and deleting merged branches the skills may do on their own. Recommend `none`. A merge is always asked for.
 - **Risk**: confirm the paths you propose, such as authentication, permissions, payments, migrations, CI and deployment.
 
 ## 4. Offer the subagents

@@ -39,6 +39,7 @@
 - **不相容** `blueprint`：只負責規劃與核准，執行與接續計畫改由 `carry-out` 負責。升級：一併安裝 `carry-out`；沒裝時只會照順序做完並跑檢查。
 - `blueprint`：只改一行的小修改也會先寫簡短計畫，不再常常跳過。
 - `blueprint`：沒有設定資料夾時，新計畫改放 `docs/tasks`，不再是 `docs/reports/tasks`。舊計畫不會被搬動；`project.md` 已寫明路徑的專案不受影響。
+- `setup-project`：`Allowed without asking` 不再列出合併，合併每次都會問。
 - `setup-project`：`reviewer` 子代理改用派工時給的報告格式，等級改為 `important`、`nit`、`pre-existing`。已安裝的檔案不會自動更新，要換成新版請重新執行 `/setup-project`。
 
 ## [0.1.0] - 2026-12-24
