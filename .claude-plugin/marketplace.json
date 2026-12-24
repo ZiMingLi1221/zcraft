@@ -1,7 +1,7 @@
 {
   "name": "workflow-skills",
   "description": "Portable agent skills for planning, building, documenting and explaining work in any project",
-  "owner": { "name": "Repository owner" },
+  "owner": { "name": "ZiMingLi1221" },
   "plugins": [
     {
       "name": "setup",
