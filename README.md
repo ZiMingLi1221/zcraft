@@ -18,30 +18,28 @@
 
 ## 安裝
 
-需要 Node.js 22.20 以上。指令都在**目標專案的資料夾**執行，`<來源>` 換成下面其中一種：
-
-| 來源 | 寫法 | 能不能用 `update` 更新 |
-| --- | --- | --- |
-| GitHub | `<帳號>/skills`，指定版本用 `<帳號>/skills@v0.1.0` | 可以。私有倉庫要先登入 Git 或 `gh` |
-| 本機資料夾 | 這個倉庫的完整路徑 | 不行，改完要重新安裝一次 |
-
-先看有哪些技能，不會安裝任何東西：
+需要 Node.js 22.20 以上。在**目標專案的資料夾**執行，會列出技能讓你勾選：
 
 ```bash
-npx skills@latest add <來源> -l
+npx skills@latest add ZiMingLi1221/skills
 ```
 
-依分組勾選安裝：
+指定要裝給哪個工具，把 `<agent>` 換成工具代號：
 
 ```bash
-npx skills@latest add <來源> -a claude-code
+npx skills@latest add ZiMingLi1221/skills -a <agent>
 ```
 
-只裝指定的技能：
+常用代號：`claude-code`、`codex`、`cursor`、`gemini-cli`、`github-copilot`。可以一次寫多個，用空格隔開；`-a` 後面不能留空。目前只在 Claude Code 實際執行過這些技能。
 
-```bash
-npx skills@latest add <來源> -a claude-code --skill blueprint --skill git-commit
-```
+| 想做什麼 | 指令 |
+| --- | --- |
+| 只看有哪些技能，不安裝 | `npx skills@latest add ZiMingLi1221/skills -l` |
+| 只裝指定的技能 | `npx skills@latest add ZiMingLi1221/skills -a claude-code --skill blueprint git-commit` |
+| 安裝固定版本 | `npx skills@latest add ZiMingLi1221/skills@v0.1.0 -a claude-code` |
+| 從本機資料夾安裝 | `npx skills@latest add <這個倉庫的完整路徑> -a claude-code` |
+
+這是私有倉庫，安裝前要先登入 Git 或 `gh`。從本機資料夾安裝的不能用 `update` 更新，改完要重新安裝一次。
 
 裝好後開一個新對話，照這個順序開始：
 

@@ -83,13 +83,16 @@ const privateNames = existsSync(privateFile)
   : []
 if (privateNames.length === 0) notes.push('private names were not checked: scripts/private-names.txt is missing or empty')
 
+const manifest = join(root, '.claude-plugin', 'marketplace.json')
+const account = existsSync(manifest) ? JSON.parse(read(manifest)).owner?.name : ''
+
 for (const file of files) {
   const text = read(file)
   const owner = [...skills.values()].find((skill) => file.startsWith(skill.dir + sep))
   const personal = text.match(PERSONAL_PATH)
   if (personal) fail(file, `contains a personal path: ${personal[0]}`)
-  // The marketplace owner is the one place that names the account.
-  const scanned = show(file) === '.claude-plugin/marketplace.json' ? text.replace(/"owner":\s*\{\s*"name":\s*"[^"]*"\s*\}/, '') : text
+  // The account may appear only as the marketplace owner and in the README's install source.
+  const scanned = file === manifest ? text.replace(/"owner":\s*\{\s*"name":\s*"[^"]*"\s*\}/, '') : file === join(root, 'README.md') && account ? text.replaceAll(`${account}/skills`, '') : text
   for (const name of privateNames) if (scanned.toLowerCase().includes(name.toLowerCase())) fail(file, 'contains a name listed in scripts/private-names.txt')
   if (!file.endsWith('.md') || file.endsWith(`${sep}NOTICE.md`)) continue
 
@@ -127,7 +130,6 @@ for (const skill of skills.values()) {
 }
 
 // 4. Installer groups match the folders.
-const manifest = join(root, '.claude-plugin', 'marketplace.json')
 if (!existsSync(manifest)) fail(manifest, 'is missing')
 else {
   const listed = new Map()
