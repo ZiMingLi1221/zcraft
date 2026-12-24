@@ -88,7 +88,9 @@ for (const file of files) {
   const owner = [...skills.values()].find((skill) => file.startsWith(skill.dir + sep))
   const personal = text.match(PERSONAL_PATH)
   if (personal) fail(file, `contains a personal path: ${personal[0]}`)
-  for (const name of privateNames) if (text.toLowerCase().includes(name.toLowerCase())) fail(file, 'contains a name listed in scripts/private-names.txt')
+  // The marketplace owner is the one place that names the account.
+  const scanned = show(file) === '.claude-plugin/marketplace.json' ? text.replace(/"owner":\s*\{\s*"name":\s*"[^"]*"\s*\}/, '') : text
+  for (const name of privateNames) if (scanned.toLowerCase().includes(name.toLowerCase())) fail(file, 'contains a name listed in scripts/private-names.txt')
   if (!file.endsWith('.md') || file.endsWith(`${sep}NOTICE.md`)) continue
 
   const pinned = owner && text.match(VERSION_PIN)
