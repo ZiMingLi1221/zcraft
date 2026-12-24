@@ -1,13 +1,13 @@
 ---
 name: blueprint
-description: 'Plan work in a plan.md before anything is changed, and carry out approved plans. Looks up the facts, interviews the user on the open decisions, then writes scenarios, risks, tasks and checks. Use when a task will change code or configuration, when the user asks to plan, design, scope or question an idea, or when the user says a plan is approved, to start, continue or resume it ("start wave 1"). Start here before opening the plan or the code. Small, clear changes get the short plan and go straight on. Not for questions about existing code.'
+description: 'Plan work in a plan.md before anything is changed. Looks up the facts, interviews the user on the open decisions, then writes scenarios, risks, tasks and checks, and gets the go-ahead. Use for every change to code or configuration, before the first edit, also for a one-line fix, and when the user asks to plan, design, scope or question an idea. Start here before opening the code. Small, clear changes get the short plan and go straight on. Not for a plan that is already approved (carry-out), or for questions about existing code.'
 ---
 
 # Blueprint
 
 Produce a plan that another agent, starting with an empty context, can carry out without guessing.
 
-To carry out or resume a plan that already has `status: stable`, read it and go to step 6, starting at the first task that is not ticked.
+A plan that already has `status: stable` needs no new planning: go to step 6.
 
 Until a full plan is approved, write nothing but the plan file. Work in the normal mode, not the host's plan mode, because the plan is a file that stays with the project.
 
@@ -37,7 +37,7 @@ If a decision is open that changes the result, read [references/interview.md](re
 
 ## 4. Write the plan
 
-Folder: `<plans folder>/<YYYY-MM-DD>-<short-name>/plan.md`, where the plans folder comes from Docs, by default `docs/reports/tasks`. Take the date, and the time for `generated.at`, from the system clock.
+Folder: `<plans folder>/<YYYY-MM-DD>-<short-name>/plan.md`, where the plans folder comes from Docs, by default `docs/tasks`. Take the date, and the time for `generated.at`, from the system clock.
 
 Copy [assets/plan-full.md](assets/plan-full.md) or [assets/plan-short.md](assets/plan-short.md) and fill it in by the rules in [references/plan-format.md](references/plan-format.md). Headings and field labels stay in English; the content is in the user's language.
 
@@ -58,17 +58,10 @@ Before showing the plan, reread it as the agent who has to carry it out. Every p
 
 A request to change the plan is not an approval. Update the plan, check it again, and ask again.
 
-## 6. Carry it out
+## 6. Hand it over
 
-Work from the file, not from memory:
+Call the Skill tool with "carry-out" and the path of the plan. If it is not installed:
 
-1. Create the branch named in Execution Process.
-2. Do the tasks wave by wave. Give a subagent its task plus the full text of every record the task cites. Without subagents, do the tasks in order.
-3. After each wave, compare the changed files with the plan, then run the project's checks yourself: the `Verify` command under `## Commands` in `.claude/project.md`, or, when there is none, type check, lint, test and build one by one. If the file is missing, use the commands the project defines.
-   - Use the read-only form, and go on after a failure, so that one pass shows every problem.
-   - A run that found no tests, or skipped the ones that matter, has not passed.
-   - Continue only when everything passes, or when a failure was there before this work and is reported. Then tick the finished tasks and commit. Call the Skill tool with "git-commit"; if it is not installed, make one Conventional Commit per logical change.
-4. When something turns out different, add a record that names what it replaces before going on. A change to Goal, Non-goals, Scenarios or Decisions needs the user's approval again.
-5. Run every check under Verification and compare the output with `Expect`, not only the exit code. Where there is a `Break`, make that change, see the named test fail, restore the code, and confirm with `git diff` that nothing of it is left. Mark each check passed, failed or not run, with its evidence. A `human` check stays not run until the user confirms it.
-
-Finish by reporting each scenario with its evidence, each task that was dropped or done differently, and each check that did not run. This skill does not attack its own work: when `Attack` names targets, report them as not attacked yet.
+1. Do the tasks in order, starting at the first one that is not ticked. Run the project's type check, lint, test and build after each wave, tick what is finished, and commit it.
+2. Run every check under Verification and compare the output with `Expect`. Where there is a `Break`, make that change, see the named test fail, and restore the code.
+3. Report each scenario with its evidence and each check that did not run. When `Attack` names targets, report them as not attacked.

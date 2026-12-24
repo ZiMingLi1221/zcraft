@@ -17,9 +17,9 @@
     },
     {
       "name": "build",
-      "description": "Make and commit the change",
+      "description": "Carry out the plan and commit it",
       "source": "./",
-      "skills": ["./skills/build/git-commit"]
+      "skills": ["./skills/build/carry-out", "./skills/build/git-commit"]
     },
     {
       "name": "ship",

@@ -9,7 +9,8 @@
 | 設定 | `setup-project` | 手動 | 掃描專案，記下指令、分支、文件位置、高風險路徑 | `.claude/project.md`、子代理檔 |
 | 設定 | `create-project-rules` | 手動 | 從程式與紀錄整理專案規則：技術棧、流程、PR、CI、業務 | `.claude/rules/` |
 | 設定 | `maintain-project-rules` | 自動 | 規則過期、重複犯錯或有新約定時，修單條規則 | 更新後的規則 |
-| 規劃 | `blueprint` | 自動 | 查事實、問決定、寫計畫，核准後照計畫做；也能接續已核准的計畫 | `plan.md` |
+| 規劃 | `blueprint` | 自動 | 查事實、問決定、寫計畫，取得你的核准 | `plan.md` |
+| 實作 | `carry-out` | 自動 | 照核准的計畫分波實作、證明每個情境、找人攻擊高風險的部分、開 PR，再等 CI 與審查並分類回報；也能接續做到一半的計畫 | 程式、`report.md`、PR |
 | 實作 | `git-commit` | 自動 | 拆成原子提交，不加 AI 署名 | 提交 |
 | 交付 | `agent-code-review` | 自動 | 審查分支、PR 或還沒提交的修改，每個問題都查證過；修好後可以再審一次 | 審查報告，不改程式 |
 | 交付 | `write-pr` | 自動 | 寫或更新 PR 內文：改了什麼、改前改後的證據、合併風險、還沒驗證的 | PR 內文；你要求時才開 PR |
@@ -47,7 +48,7 @@ npx skills@latest add ZiMingLi1221/skills -a <agent>
 
 1. `/setup-project`
 2. `/create-project-rules`（專案有程式看不出來的約定時）
-3. 直接說要做什麼，`blueprint` 會接手
+3. 直接說要做什麼，`blueprint` 會先規劃，核准後由 `carry-out` 執行
 
 **`-g` 會裝到整台電腦**，並蓋掉每個專案裡的同名技能和指令，例如專案自己的 `git-commit`。確定要這樣再加。
 

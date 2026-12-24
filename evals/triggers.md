@@ -1,6 +1,6 @@
 # Trigger examples
 
-Prompts for automatic skills. Type one into a new session of a throwaway project that has the skills installed. `Yes` must start the skill, `No` must not. The project needs what the prompts mention: a rule file that cites a path, an old spec in `docs/`, an approved `plan.md` with an open task, a branch with a change, and uncommitted work for the commit examples. Phrase new examples the way the user really writes.
+Prompts for automatic skills. Type one into a new session of a throwaway project that has the skills installed, with editing allowed: without it the agent reaches for a skill more often than it would. `Yes` must start the skill, `No` must not. The project needs what the prompts mention: a rule file that cites a path, an old spec in `docs/`, an approved `plan.md` with an open task, a branch with a change, and uncommitted work for the commit examples. Phrase new examples the way the user really writes.
 
 ## maintain-project-rules
 
@@ -13,9 +13,17 @@ Prompts for automatic skills. Type one into a new session of a throwaway project
 
 - Yes: 我想加一個匯出報表的功能，先幫我規劃
 - Yes: 幫登入頁加上記住帳號的選項
+- Yes: formatDate 遇到空值要回傳空字串，幫我改
 - No: formatDate 這個函式是做什麼的？
 - No: 列出 src 底下有哪些檔案
-- Yes: docs/reports/tasks 裡的計畫已經核准了，開始做第一波
+- No: docs/tasks 裡的計畫已經核准了，開始做第一波
+
+## carry-out
+
+- Yes: docs/tasks 裡的計畫已經核准了，開始做第一波
+- Yes: 上次的計畫還剩兩個任務，接著做完
+- No: 我想加一個匯出報表的功能，先幫我規劃
+- No: 幫我看一下我的分支有沒有問題
 
 ## git-commit
 

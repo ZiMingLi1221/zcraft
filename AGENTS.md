@@ -6,7 +6,7 @@ Skills live in `skills/<category>/<name>/`, by workflow stage. Installation drop
 
 - `setup/`: prepare a project (`setup-project`, `create-project-rules`, `maintain-project-rules`)
 - `plan/`: agree on the work before changing anything (`blueprint`)
-- `build/`: make and commit the change (`git-commit`; planned: `carry-out`)
+- `build/`: make, prove and commit the change (`carry-out`, `git-commit`)
 - `ship/`: review, hand over, clean up and release (`agent-code-review`, `write-pr`; planned: `wrap-up`, `release`)
 - `docs/`: internal documents (`okf-docs`)
 - `explain/`: explanations that lead to a decision (`unravel`)
@@ -20,7 +20,7 @@ A skill holds procedure. Project facts live in the project that installs it, so 
 
 ## Connected, yet standalone
 
-- **Hand over through files.** `blueprint` leaves a `plan.md` that a new session can pick up from the file alone.
+- **Hand over through files.** `blueprint` leaves a `plan.md` that `carry-out` can pick up in a new session from the file alone.
 - **Call by name**: `Call the Skill tool with "git-commit"`, followed by what to do when it is not installed. Only automatic skills can be called; for a manual one, ask the user to type it.
 - Links stay inside the skill folder. Never call a skill from another repository; `graphify` is the one optional tool. Skills by others that people may want go in the `README.md` table.
 - Adapted content is rewritten, with a `NOTICE.md` (source URL, commit, license text copied from the source).
