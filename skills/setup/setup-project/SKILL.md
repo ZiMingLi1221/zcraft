@@ -1,6 +1,6 @@
 ---
 name: setup-project
-description: Set up this repository for the workflow skills. Records its commands, git conventions, document locations and high-risk paths in .claude/project.md, and installs subagent files.
+description: Set up this repository for the zcraft skills. Records its commands, git conventions, document locations and high-risk paths in .claude/project.md, and installs subagent files.
 disable-model-invocation: true
 ---
 

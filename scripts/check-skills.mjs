@@ -86,7 +86,7 @@ const privateNames = existsSync(privateFile)
 if (privateNames.length === 0) notes.push('private names were not checked: scripts/private-names.txt is missing or empty')
 
 const manifest = join(root, '.claude-plugin', 'marketplace.json')
-const account = existsSync(manifest) ? JSON.parse(read(manifest)).owner?.name : ''
+const { name: repository = '', owner: { name: account = '' } = {} } = existsSync(manifest) ? JSON.parse(read(manifest)) : {}
 
 for (const file of files) {
   const text = read(file)
@@ -94,7 +94,7 @@ for (const file of files) {
   const personal = text.match(PERSONAL_PATH)
   if (personal) fail(file, `contains a personal path: ${personal[0]}`)
   // The account may appear only as the marketplace owner and in the install source that the README and the guide give.
-  const scanned = file === manifest ? text.replace(/"owner":\s*\{\s*"name":\s*"[^"]*"\s*\}/, '') : (file === join(root, 'README.md') || guide.includes(file)) && account ? text.replaceAll(`${account}/skills`, '') : text
+  const scanned = file === manifest ? text.replace(/"owner":\s*\{\s*"name":\s*"[^"]*"\s*\}/, '') : (file === join(root, 'README.md') || guide.includes(file)) && account ? text.replaceAll(`${account}/${repository}`, '') : text
   for (const name of privateNames) if (scanned.toLowerCase().includes(name.toLowerCase())) fail(file, 'contains a name listed in scripts/private-names.txt')
   if (!file.endsWith('.md') || file.endsWith(`${sep}NOTICE.md`)) continue
 

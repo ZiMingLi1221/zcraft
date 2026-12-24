@@ -1,13 +1,13 @@
 ---
 type: Handoff
-title: 技能倉庫交接
+title: zcraft 交接
 description: 十個技能的實測結果、設計決定、還沒做的兩個技能與未驗證事項
 status: draft
 tags: [skills, handoff]
 generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
 ---
 
-# 技能倉庫交接
+# zcraft 交接
 
 十個技能已寫好並實測；`wrap-up`、`release` 等原工作流節點 7（收尾與發版）定案後再寫。已推送到 GitHub 私有倉庫。
 

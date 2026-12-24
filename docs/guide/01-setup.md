@@ -20,7 +20,7 @@ flowchart LR
 需要 Node.js 22.20 以上。這是私有倉庫，要先登入 Git 或 `gh`。在**目標專案的資料夾**執行：
 
 ```bash
-npx skills@latest add ZiMingLi1221/skills -a claude-code --copy
+npx skills@latest add ZiMingLi1221/zcraft -a claude-code --copy
 ```
 
 | 選項 | 說明 |
@@ -31,7 +31,7 @@ npx skills@latest add ZiMingLi1221/skills -a claude-code --copy
 | `-l` | 只列出有哪些技能，不安裝 |
 | `-g` | 裝到整台電腦，**會蓋掉每個專案的同名技能**。確定要這樣再加 |
 
-要固定版本就寫 `ZiMingLi1221/skills@v0.1.0`。從本機資料夾安裝就寫這個倉庫的完整路徑，但之後不能用 `update` 更新，改完要重裝。
+要固定版本就寫 `ZiMingLi1221/zcraft@v0.1.0`。從本機資料夾安裝就寫這個倉庫的完整路徑，但之後不能用 `update` 更新，改完要重裝。
 
 目前只在 Claude Code 實際執行過這些技能。
 

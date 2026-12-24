@@ -1,4 +1,4 @@
-# 工作流技能
+# zcraft
 
 一套能裝進任何專案的 agent 技能：先規劃再動手、原子提交、文件有跡可循、解釋講得清前因後果。技能只寫做事的方法，專案自己的事實留在專案裡。
 
@@ -37,13 +37,13 @@ flowchart LR
 需要 Node.js 22.20 以上，並先登入 Git 或 `gh`（私有倉庫）。在**目標專案的資料夾**執行，會列出技能讓你勾選：
 
 ```bash
-npx skills@latest add ZiMingLi1221/skills
+npx skills@latest add ZiMingLi1221/zcraft
 ```
 
 指定要裝給哪個工具，把 `<agent>` 換成工具代號，例如 `claude-code`、`codex`、`cursor`：
 
 ```bash
-npx skills@latest add ZiMingLi1221/skills -a <agent>
+npx skills@latest add ZiMingLi1221/zcraft -a <agent>
 ```
 
 裝好後開新對話，輸入 `/setup-project`，之後直接說要做什麼。

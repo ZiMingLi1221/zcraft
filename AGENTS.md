@@ -1,6 +1,6 @@
-# Agent skills
+# zcraft
 
-Portable skills that carry one personal workflow into any project: plan before changing, commit atomically, ship through review, keep documents and explanations traceable. Installed with `npx skills`, read by whichever agent works in that project.
+Portable agent skills that carry one personal workflow into any project: plan before changing, commit atomically, ship through review, keep documents and explanations traceable. Installed with `npx skills`, read by whichever agent works in that project.
 
 Skills live in `skills/<category>/<name>/`, by workflow stage. Installation drops the category, so names are unique.
 
