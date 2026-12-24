@@ -1,0 +1,25 @@
+name: Weekly
+
+# Things that break without a change here: other people's sites and the diagram renderer.
+# Kept apart from check.yml so that a site that is down never marks a push as failed.
+on:
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links-and-diagrams:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: External links
+        run: node scripts/check-links.mjs
+      - name: Diagrams
+        if: ${{ !cancelled() }}
+        run: node scripts/check-diagrams.mjs
