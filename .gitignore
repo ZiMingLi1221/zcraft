@@ -1,4 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and logs
 node_modules/
+*.log
+
+# Secrets and machine-specific settings
+.env
+.env.*
+.claude/settings.local.json
 
 # Private names that must never appear in a skill
 scripts/private-names.txt
