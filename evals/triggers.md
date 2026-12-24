@@ -1,6 +1,6 @@
 # Trigger examples
 
-Prompts for automatic skills. Type one into a new session of a throwaway project that has the skills installed. `Yes` must start the skill, `No` must not. The project needs what the prompts mention: a rule file that cites a path, an old spec in `docs/`, and an approved `plan.md` with an open task. Phrase new examples the way the user really writes.
+Prompts for automatic skills. Type one into a new session of a throwaway project that has the skills installed. `Yes` must start the skill, `No` must not. The project needs what the prompts mention: a rule file that cites a path, an old spec in `docs/`, an approved `plan.md` with an open task, a branch with a change, and uncommitted work for the commit examples. Phrase new examples the way the user really writes.
 
 ## maintain-project-rules
 
@@ -23,6 +23,21 @@ Prompts for automatic skills. Type one into a new session of a throwaway project
 - Yes: 剛剛那個 commit 混了兩件事，幫我拆開
 - No: 幫我把分支推上去並開 PR
 - No: 這個檔案最後一次是誰改的？
+
+## write-pr
+
+- Yes: 幫我把分支推上去並開 PR
+- Yes: 幫我寫這個 PR 的說明
+- No: 幫我提交這些修改
+- No: 這個 PR 改得有沒有問題？
+
+## agent-code-review
+
+- Yes: 幫我看一下我的分支有沒有問題
+- Yes: 剛剛審查的問題修好了，再看一次
+- Yes: 開 PR 之前先幫我審查
+- No: 幫我精簡這段程式
+- No: 這個函式是怎麼運作的？
 
 ## okf-docs
 

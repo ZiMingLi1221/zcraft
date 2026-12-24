@@ -22,6 +22,12 @@
       "skills": ["./skills/build/git-commit"]
     },
     {
+      "name": "ship",
+      "description": "Review the change and hand it over",
+      "source": "./",
+      "skills": ["./skills/ship/write-pr", "./skills/ship/agent-code-review"]
+    },
+    {
       "name": "docs",
       "description": "Internal project documents",
       "source": "./",

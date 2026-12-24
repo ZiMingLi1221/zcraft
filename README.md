@@ -11,6 +11,8 @@
 | 設定 | `maintain-project-rules` | 自動 | 規則過期、重複犯錯或有新約定時，修單條規則 | 更新後的規則 |
 | 規劃 | `blueprint` | 自動 | 查事實、問決定、寫計畫，核准後照計畫做；也能接續已核准的計畫 | `plan.md` |
 | 實作 | `git-commit` | 自動 | 拆成原子提交，不加 AI 署名 | 提交 |
+| 交付 | `agent-code-review` | 自動 | 審查分支、PR 或還沒提交的修改，每個問題都查證過；修好後可以再審一次 | 審查報告，不改程式 |
+| 交付 | `write-pr` | 自動 | 寫或更新 PR 內文：改了什麼、改前改後的證據、合併風險、還沒驗證的 | PR 內文；你要求時才開 PR |
 | 文件 | `okf-docs` | 自動 | 寫報告、規格、交接，維護索引與紀錄 | OKF 文件 |
 | 解釋 | `unravel` | 自動 | 補齊因果，一次講一個主題，讓人能做決定 | 只回話 |
 
@@ -70,7 +72,6 @@ npx skills@latest remove <技能名稱> -a claude-code
 | `grilling`、`grill-me` | 還沒有要做事，只想把一個想法問到底 | `mattpocock/skills` |
 | `domain-modeling` | 整理專案名詞與架構決策 | `mattpocock/skills` |
 | `prototype` | 用可以丟掉的小程式回答設計問題 | `mattpocock/skills` |
-| `pr` | 寫 PR 內文 | `mattpocock/skills` |
 | `teach` | 分多次學會一個概念 | `mattpocock/skills` |
 | `modern-web-guidance` | 做網頁畫面時查現行寫法 | `GoogleChrome/modern-web-guidance` |
 | `reflect` | 從一段對話找出該改進的技能 | `backnotprop/pstack` |
