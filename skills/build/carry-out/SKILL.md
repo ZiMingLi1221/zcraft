@@ -1,5 +1,6 @@
 ---
 name: carry-out
+license: MIT
 description: 'Carry out an approved plan.md: build it wave by wave, prove every scenario, have the risky parts attacked, open the pull request, then keep fixing what CI and code review find until it can be merged. Use when the user says a plan is approved, to start, continue or resume it ("start wave 1"), to finish the tasks that are left, or to follow up on its pull request. Start here before opening the plan or the code. Not for work without a plan (blueprint), or for reviewing a change on its own (agent-code-review).'
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: setup-project
+license: MIT
 description: Set up this repository for the zcraft skills. Records its commands, git conventions, document locations and high-risk paths in .claude/project.md, and installs subagent files.
 disable-model-invocation: true
 ---

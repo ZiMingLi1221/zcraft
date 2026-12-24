@@ -1,5 +1,6 @@
 ---
 name: write-pr
+license: MIT
 description: Write a PR body and title that a reviewer can check without having seen the work, and open or update the PR (pull request). States what changed, before and after evidence, merge risk, how to revert, and what was not verified. Use for every PR description, body or title to write, fix or update, and when the user asks to push a branch and open a PR. Not for commit messages, for reviewing the change, or for merging.
 ---
 

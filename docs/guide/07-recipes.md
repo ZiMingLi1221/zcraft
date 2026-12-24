@@ -56,7 +56,7 @@ docs/tasks 裡登入分角色的計畫，接著做完
 carry-out 剛剛沒有另派代理攻擊。照 ZiMingLi1221/zcraft 倉庫的 docs/issue-format.md 寫成 issue，先給我看再發
 ```
 
-在哪個專案都能這樣說。代理要讀得到那個倉庫，所以電腦要先登入 `gh`。
+在哪個專案都能這樣說。發 issue 需要電腦上的 `gh` 已經登入 GitHub。
 
 ## 常見問題
 

@@ -13,7 +13,7 @@ Skills live in `skills/<category>/<name>/`, by workflow stage. Installation drop
 
 ## Generic
 
-A skill holds procedure. Project facts live in the project that installs it, so no project, account, stack or personal path appears here:
+A skill holds procedure. Project facts live in the project that installs it, and this repository is public, so no project, account, stack or personal path appears here:
 
 - `.claude/project.md`: values skills look up (commands, base branch, scopes). Written by `setup-project`; its `assets/project.md` is the only definition of the headings. Not auto-loaded: a skill reads the heading it needs, and detects the value or asks when it is missing.
 - `.claude/rules/`: conventions with a reason (stack, branching, pull requests, CI, domain). Written by `create-project-rules`.
@@ -30,7 +30,7 @@ A skill holds procedure. Project facts live in the project that installs it, so 
 - Write only what changes the agent's default behavior. Aim for 80 lines and 600 words in `SKILL.md`; the limit is 120 lines and 1,000 words.
 - Add a reference, asset or script only when some runs need it and others do not, or when a script gives a surer answer.
 - `description`: outcome, then "Use when" with the situations as the user would put them, then "Not for" with the nearest neighbor.
-- Manual skills set `disable-model-invocation: true`; drafts set `metadata.internal: true`.
+- Every skill sets `license: MIT`, because it is installed without the `LICENSE` file. Manual skills set `disable-model-invocation: true`; drafts set `metadata.internal: true`.
 - Instructions in English; output in the user's language.
 - Name a standard and link its current text; leave out version numbers and model IDs. Only `NOTICE.md` pins a commit.
 
@@ -52,7 +52,7 @@ Before changing how something works, read [docs/decisions.md](docs/decisions.md)
 | `rule-format.md` | Both copies, in `create-project-rules` and `maintain-project-rules` |
 
 1. Start from a run that went wrong or a repeated correction. Unless it is fixed on the spot, record it as an issue by [docs/issue-format.md](docs/issue-format.md); show the text to the user before posting it. Fix it with a script or check when one can catch it; otherwise change the text, and remove what it replaces.
-2. Update the files in the table, then run `node scripts/check-skills.mjs`. After a change to a script, also `node --test scripts/tests/*.test.mjs`. CI runs both, and `scripts/check-install.mjs`.
+2. Update the files in the table, then run `node scripts/check-skills.mjs`. After a change to a script, also `node --test scripts/tests/*.test.mjs`. CI runs both, and `scripts/check-install.mjs`; a weekly job runs `check-links.mjs` and `check-diagrams.mjs`.
 3. Try the skill once in a throwaway project, without `-g`: a global install overrides same-named skills in every project.
 4. Commit as `<type>(<skill>): <subject>`, no AI attribution, with the changelog entry in the same commit. Pushing or creating a remote needs the user's approval.
 

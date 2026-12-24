@@ -1,5 +1,6 @@
 ---
 name: unravel
+license: MIT
 description: 'Explain why something happens or how it works, through the full chain of causes, so the user can judge and decide. Use for every "why" question about behavior, a bug or a past choice, for "how does this work", when an explanation was unclear or skipped steps, and when a stretch of work ends in a decision for the user. Start here before investigating: it sets how to gather the evidence and how to answer. Read-only. Not for looking up a single fact, or for routine completion reports.'
 ---
 

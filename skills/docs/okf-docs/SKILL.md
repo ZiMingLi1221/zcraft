@@ -1,5 +1,6 @@
 ---
 name: okf-docs
+license: MIT
 description: Write, revise, replace or archive an internal project document with OKF frontmatter, and keep its folder's index.md and log.md in step. Use when asked for a report, spec, decision record or handoff in the docs folder, when findings should be written down for later, or when an existing document is outdated, superseded or moved. Start here before writing or moving the file. Not for README files, published user guides, pull request text, skills or agent rules.
 ---
 

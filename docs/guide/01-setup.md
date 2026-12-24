@@ -17,7 +17,7 @@ flowchart LR
 
 ## 安裝
 
-需要 Node.js 22.20 以上。這是私有倉庫，要先登入 Git 或 `gh`。在**目標專案的資料夾**執行：
+需要 Node.js 22.20 以上。在**目標專案的資料夾**執行：
 
 ```bash
 npx skills@latest add ZiMingLi1221/zcraft -a claude-code --copy

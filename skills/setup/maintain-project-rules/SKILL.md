@@ -1,5 +1,6 @@
 ---
 name: maintain-project-rules
+license: MIT
 description: 'Record a standing convention or correct an outdated one in the repository''s agent rules (.claude/rules/). Use when the user says how something must be done from now on ("always", "never", "from now on"), when the same mistake is corrected again, when a rule contradicts the code, or when a change moves, renames or removes something a rule cites. Start here before exploring the code. Not for writing the first rule set; that is create-project-rules.'
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: git-commit
+license: MIT
 description: Commit work as atomic Conventional Commits. Splits changes by logical unit, stages explicit paths, follows the repository's scopes, and adds no AI attribution. Use when the user asks to commit, to write or fix a commit message, or to split or undo a local commit, and whenever a workflow step ends in a commit. Not for pushing, or for opening and merging pull requests.
 ---
 

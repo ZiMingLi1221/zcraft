@@ -1,5 +1,6 @@
 ---
 name: blueprint
+license: MIT
 description: 'Plan work in a plan.md before anything is changed. Sorts the request by type, size and risk, finds the cause of a bug, interviews the user on the open decisions, then writes scenarios, risks, tasks and checks, and gets the go-ahead. Use for every change to code or configuration, before the first edit, also for a one-line fix or a bug whose cause is unknown, and when the user asks to plan, design, scope or question an idea. Start here before opening the code. Small, clear changes get the short plan and go straight on. Not for a plan that is already approved (carry-out), or for questions about existing code.'
 ---
 

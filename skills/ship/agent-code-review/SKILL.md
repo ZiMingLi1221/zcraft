@@ -1,5 +1,6 @@
 ---
 name: agent-code-review
+license: MIT
 description: Review a code change and report only defects that hold up, each traced or run, in one format tied to the exact commits. Use when the user asks to review, check or look over a branch, pull request, commit range or uncommitted work, or to look again after fixes, and before a pull request is opened. Works locally and in CI. Read-only. Not for writing the pull request text, for explaining how code works, or for simplifying it.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: create-project-rules
+license: MIT
 description: Write this repository's agent rules in .claude/rules/ from its code, configuration, CI and git history. Covers stack, workflow, pull requests, CI, domain and pitfalls. Existing rules are kept, put into one format and completed. You approve every new convention.
 disable-model-invocation: true
 ---

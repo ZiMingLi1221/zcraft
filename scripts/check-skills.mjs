@@ -39,6 +39,7 @@ function frontmatter(text) {
   return {
     name: value('name'),
     description: value('description'),
+    license: value('license'),
     manual: value('disable-model-invocation') === 'true',
     draft: /^metadata:[ \t]*(?:\n[ \t]+.*)*\n?[ \t]+internal:[ \t]*["']?true/m.test(match[1]),
     body: text.slice(match[0].length),
@@ -64,6 +65,7 @@ for (const file of skillFiles) {
   if (meta.name !== folder) fail(file, `name "${meta.name}" must equal the folder "${folder}"`)
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(meta.name) || meta.name.length > 64) fail(file, 'name must be lowercase words joined by single hyphens, 64 characters at most')
   if (skills.has(meta.name)) fail(file, `name is already used by ${show(skills.get(meta.name).file)}`)
+  if (meta.license !== 'MIT') fail(file, 'needs "license: MIT"')
   if (!meta.description) fail(file, 'has no description on the description: line')
   if (meta.description.length > MAX_DESCRIPTION) fail(file, `description has ${meta.description.length} characters, limit ${MAX_DESCRIPTION}`)
   if (!meta.manual && !/\bUse (?:when|for)\b/.test(meta.description)) fail(file, 'automatic skill needs "Use when" or "Use for" in its description')
@@ -76,7 +78,7 @@ for (const file of skillFiles) {
 
 // 2. Text rules: links, calls, personal paths, private names.
 const readmes = ['README.md', 'README.en.md'].map((name) => join(root, name))
-const topLevel = ['AGENTS.md', 'CONTRIBUTING.md', 'README.md', 'README.en.md', 'CHANGELOG.md'].map((name) => join(root, name)).filter(existsSync)
+const topLevel = ['AGENTS.md', 'CONTRIBUTING.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'HANDOFF.md'].map((name) => join(root, name)).filter(existsSync)
 const guide = walk(join(root, 'docs')).filter((file) => file.endsWith('.md'))
 const templates = walk(join(root, '.github'))
 const files = [...topLevel, ...guide, ...templates, ...walk(join(root, 'skills')), ...walk(join(root, 'evals')), ...walk(join(root, '.claude-plugin'))]

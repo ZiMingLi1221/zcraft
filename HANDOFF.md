@@ -9,7 +9,7 @@ generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
 
 # zcraft 交接
 
-十個技能已寫好並實測；`wrap-up`、`release` 等原工作流節點 7（收尾與發版）定案後再寫。已推送到 GitHub 私有倉庫。
+十個技能已寫好並實測；`wrap-up`、`release` 等原工作流節點 7（收尾與發版）定案後再寫。倉庫在 GitHub 上公開。
 
 技能清單與安裝方式在 `README.md`，寫作規則與維護流程在 `AGENTS.md`，這裡不重複。全部完成後刪除本文件。
 
