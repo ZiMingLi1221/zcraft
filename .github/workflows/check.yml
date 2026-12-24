@@ -1,0 +1,31 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # The smallest runner: Node.js is already on it, and private repositories pay by the minute.
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Repository content
+        run: node scripts/check-skills.mjs
+      - name: The checkers themselves
+        if: ${{ !cancelled() }}
+        run: node --test scripts/tests/*.test.mjs
+      - name: Installation
+        if: ${{ !cancelled() }}
+        run: node scripts/check-install.mjs
