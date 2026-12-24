@@ -13,11 +13,12 @@
 <p>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent_Skills-3b1507?style=flat-square" alt="格式：Agent Skills"></a>
   <img src="https://img.shields.io/badge/tested_in-Claude_Code-93827a?style=flat-square" alt="在 Claude Code 測試過">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-更新日誌-a3b18a?style=flat-square" alt="更新日誌"></a>
+  <a href="https://github.com/ZiMingLi1221/zcraft/actions/workflows/check.yml"><img src="https://github.com/ZiMingLi1221/zcraft/actions/workflows/check.yml/badge.svg?branch=main" alt="檢查結果"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a3b18a?style=flat-square" alt="授權：MIT"></a>
 </p>
 
 <p>
-  <a href="#安裝">安裝</a> ·
+  <a href="#快速開始">快速開始</a> ·
   <a href="#有哪些技能">有哪些技能</a> ·
   <a href="docs/guide/README.md">使用指南</a> ·
   <a href="docs/guide/07-recipes.md">常見問題</a>
@@ -27,7 +28,7 @@
 
 ---
 
-嗨，這裡是 zcraft：我把平常和 AI 一起寫程式的做法，整理成一套可以裝進任何專案的技能。
+嗨，這裡是 Zi Ming。zcraft 是我平常和 AI 一起寫程式的做法，整理成一套可以裝進任何專案的技能。
 
 ## 為什麼做這個
 
@@ -67,21 +68,31 @@ flowchart LR
 
 小修改說明後就直接做，大改動會等你核准。每一步的細節和更多流程圖，都在[使用指南](docs/guide/README.md)。
 
-## 安裝
+## 快速開始
 
-需要 Node.js 22.20 以上，並先登入 Git 或 `gh`（目前是私有倉庫）。到**你的專案資料夾**執行，再勾選想要的技能：
+**1. 安裝**：需要 Node.js 22.20 以上。到**你的專案資料夾**執行，再勾選想要的技能：
 
 ```bash
 npx skills@latest add ZiMingLi1221/zcraft
 ```
 
-想指定裝給哪個工具，把 `<agent>` 換成工具代號，例如 `claude-code`、`codex`、`cursor`：
+**2. 認識專案**：開一個新對話，輸入：
+
+```text
+/setup-project
+```
+
+**3. 說你想做什麼**：不用記技能名稱，直接講就好：
+
+```text
+幫登入頁加上記住帳號的選項
+```
+
+想指定裝給哪個工具，加上 `-a` 和工具代號，例如 `claude-code`、`codex`、`cursor`：
 
 ```bash
 npx skills@latest add ZiMingLi1221/zcraft -a <agent>
 ```
-
-裝好後開一個新對話，輸入 `/setup-project` 讓它認識你的專案，之後就能直接說要做什麼了。
 
 > [!WARNING]
 > `-g` 會裝到整台電腦，並蓋掉每個專案裡同名的技能和指令。確定要這樣再加。
@@ -125,3 +136,7 @@ npx skills@latest add ZiMingLi1221/zcraft -a <agent>
 ```bash
 node scripts/check-skills.mjs
 ```
+
+## 授權
+
+[MIT](LICENSE)：可以自由使用、修改和分享，保留授權聲明就好。改寫自其他人的部分，來源與授權寫在各技能的 `NOTICE.md`。

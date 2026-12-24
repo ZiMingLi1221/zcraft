@@ -13,11 +13,12 @@
 <p>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent_Skills-3b1507?style=flat-square" alt="Format: Agent Skills"></a>
   <img src="https://img.shields.io/badge/tested_in-Claude_Code-93827a?style=flat-square" alt="Tested in Claude Code">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-read-a3b18a?style=flat-square" alt="Changelog"></a>
+  <a href="https://github.com/ZiMingLi1221/zcraft/actions/workflows/check.yml"><img src="https://github.com/ZiMingLi1221/zcraft/actions/workflows/check.yml/badge.svg?branch=main" alt="Check result"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a3b18a?style=flat-square" alt="License: MIT"></a>
 </p>
 
 <p>
-  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="#the-skills">The skills</a> ·
   <a href="docs/guide/README.md">Guide</a> ·
   <a href="docs/guide/07-recipes.md">FAQ</a>
@@ -27,7 +28,7 @@
 
 ---
 
-Hi, this is zcraft: the way I work with AI on code, packed into a set of skills you can install in any project.
+Hi, Zi Ming here. zcraft is the way I work with AI on code, packed into a set of skills you can install in any project.
 
 The guide, the changelog and the contributing pages are written in Traditional Chinese. The skills themselves answer in your language.
 
@@ -69,21 +70,31 @@ An expired invitation link shows a blank page. Show "This link has expired" and 
 
 Small changes start right after a short explanation. Larger ones wait for your approval. The [guide](docs/guide/README.md) has every step and more diagrams.
 
-## Install
+## Quick start
 
-You need Node.js 22.20 or later, and to be signed in to Git or `gh`, because the repository is private for now. Run this in **your project's folder** and pick the skills you want:
+**1. Install.** You need Node.js 22.20 or later. Run this in **your project's folder** and pick the skills you want:
 
 ```bash
 npx skills@latest add ZiMingLi1221/zcraft
 ```
 
-To install for one tool, replace `<agent>` with its name, such as `claude-code`, `codex` or `cursor`:
+**2. Introduce your project.** Open a new chat and type:
+
+```text
+/setup-project
+```
+
+**3. Say what you want.** There are no skill names to remember, just describe it:
+
+```text
+Add a "remember my account" option to the sign-in page
+```
+
+To install for one tool, add `-a` and its name, such as `claude-code`, `codex` or `cursor`:
 
 ```bash
 npx skills@latest add ZiMingLi1221/zcraft -a <agent>
 ```
-
-Then open a new chat and type `/setup-project` so that it gets to know your project. After that, just say what you want done.
 
 > [!WARNING]
 > `-g` installs for the whole computer and overrides skills and commands with the same name in every project. Add it only if you mean that.
@@ -127,3 +138,7 @@ To report a problem or change zcraft itself, start with [CONTRIBUTING.md](CONTRI
 ```bash
 node scripts/check-skills.mjs
 ```
+
+## License
+
+[MIT](LICENSE): use, change and share it freely, as long as you keep the notice. Parts adapted from others name their source and license in the `NOTICE.md` of each skill.
