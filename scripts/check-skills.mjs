@@ -76,7 +76,9 @@ for (const file of skillFiles) {
 
 // 2. Text rules: links, calls, personal paths, private names.
 const topLevel = ['AGENTS.md', 'README.md', 'CHANGELOG.md'].map((name) => join(root, name)).filter(existsSync)
-const files = [...topLevel, ...walk(join(root, 'skills')), ...walk(join(root, 'evals')), ...walk(join(root, '.claude-plugin'))]
+const guide = walk(join(root, 'docs')).filter((file) => file.endsWith('.md'))
+const templates = walk(join(root, '.github'))
+const files = [...topLevel, ...guide, ...templates, ...walk(join(root, 'skills')), ...walk(join(root, 'evals')), ...walk(join(root, '.claude-plugin'))]
 const privateFile = join(root, 'scripts', 'private-names.txt')
 const privateNames = existsSync(privateFile)
   ? read(privateFile).split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'))
@@ -91,8 +93,8 @@ for (const file of files) {
   const owner = [...skills.values()].find((skill) => file.startsWith(skill.dir + sep))
   const personal = text.match(PERSONAL_PATH)
   if (personal) fail(file, `contains a personal path: ${personal[0]}`)
-  // The account may appear only as the marketplace owner and in the README's install source.
-  const scanned = file === manifest ? text.replace(/"owner":\s*\{\s*"name":\s*"[^"]*"\s*\}/, '') : file === join(root, 'README.md') && account ? text.replaceAll(`${account}/skills`, '') : text
+  // The account may appear only as the marketplace owner and in the install source that the README and the guide give.
+  const scanned = file === manifest ? text.replace(/"owner":\s*\{\s*"name":\s*"[^"]*"\s*\}/, '') : (file === join(root, 'README.md') || guide.includes(file)) && account ? text.replaceAll(`${account}/skills`, '') : text
   for (const name of privateNames) if (scanned.toLowerCase().includes(name.toLowerCase())) fail(file, 'contains a name listed in scripts/private-names.txt')
   if (!file.endsWith('.md') || file.endsWith(`${sep}NOTICE.md`)) continue
 
@@ -147,13 +149,14 @@ else {
   for (const [name, skill] of skills) if (!skill.draft && !listed.has(name)) fail(manifest, `does not list ${name}`)
 }
 
-// 5. README and trigger examples cover every published skill.
+// 5. README, guide and trigger examples cover every published skill.
 const optional = (name) => (existsSync(join(root, name)) ? read(join(root, name)) : '')
 const readme = optional('README.md')
 const triggers = optional('evals/triggers.md')
 for (const [name, skill] of skills) {
   if (skill.draft) continue
   if (!readme.includes(`\`${name}\``)) fail(join(root, 'README.md'), `does not list ${name}`)
+  if (!guide.some((file) => new RegExp(`^#{1,3} .*\`${name}\``, 'm').test(read(file)))) fail(join(root, 'docs', 'guide'), `has no section for ${name}`)
   if (skill.manual) continue
   const section = triggers.split(/^## /m).find((part) => part.startsWith(`${name}\n`)) ?? ''
   if (!/^- Yes: /m.test(section) || !/^- No: /m.test(section)) fail(join(root, 'evals', 'triggers.md'), `needs "- Yes:" and "- No:" examples under "## ${name}"`)

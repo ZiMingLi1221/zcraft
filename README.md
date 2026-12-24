@@ -2,6 +2,19 @@
 
 一套能裝進任何專案的 agent 技能：先規劃再動手、原子提交、文件有跡可循、解釋講得清前因後果。技能只寫做事的方法，專案自己的事實留在專案裡。
 
+```mermaid
+flowchart LR
+    you(["你說要改什麼"]) --> blueprint["blueprint<br/>規劃"]
+    blueprint --> carry["carry-out<br/>實作與證明"]
+    carry --> commit["git-commit"]
+    carry --> review["agent-code-review"]
+    carry --> pr["write-pr"]
+    pr --> fix["Auto-fix"]
+    fix --> merge(["你決定合併"])
+```
+
+改程式時從 `blueprint` 開始，其餘由流程接手；每個技能也能單獨使用。**怎麼用、流程圖與常見問題在[使用指南](docs/guide/README.md)。**
+
 ## 技能
 
 | 階段 | 技能 | 啟動 | 做什麼 | 留下什麼 |
@@ -21,64 +34,34 @@
 
 ## 安裝
 
-需要 Node.js 22.20 以上。在**目標專案的資料夾**執行，會列出技能讓你勾選：
+需要 Node.js 22.20 以上，並先登入 Git 或 `gh`（私有倉庫）。在**目標專案的資料夾**執行，會列出技能讓你勾選：
 
 ```bash
 npx skills@latest add ZiMingLi1221/skills
 ```
 
-指定要裝給哪個工具，把 `<agent>` 換成工具代號：
+指定要裝給哪個工具，把 `<agent>` 換成工具代號，例如 `claude-code`、`codex`、`cursor`：
 
 ```bash
 npx skills@latest add ZiMingLi1221/skills -a <agent>
 ```
 
-常用代號：`claude-code`、`codex`、`cursor`、`gemini-cli`、`github-copilot`。可以一次寫多個，用空格隔開；`-a` 後面不能留空。目前只在 Claude Code 實際執行過這些技能。
+裝好後開新對話，輸入 `/setup-project`，之後直接說要做什麼。
 
-| 想做什麼 | 指令 |
-| --- | --- |
-| 只看有哪些技能，不安裝 | `npx skills@latest add ZiMingLi1221/skills -l` |
-| 只裝指定的技能 | `npx skills@latest add ZiMingLi1221/skills -a claude-code --skill blueprint git-commit` |
-| 安裝固定版本 | `npx skills@latest add ZiMingLi1221/skills@v0.1.0 -a claude-code` |
-| 從本機資料夾安裝 | `npx skills@latest add <這個倉庫的完整路徑> -a claude-code` |
-
-這是私有倉庫，安裝前要先登入 Git 或 `gh`。從本機資料夾安裝的不能用 `update` 更新，改完要重新安裝一次。
-
-裝好後開一個新對話，照這個順序開始：
-
-1. `/setup-project`
-2. `/create-project-rules`（專案有程式看不出來的約定時）
-3. 直接說要做什麼，`blueprint` 會先規劃，核准後由 `carry-out` 執行
-
-**`-g` 會裝到整台電腦**，並蓋掉每個專案裡的同名技能和指令，例如專案自己的 `git-commit`。確定要這樣再加。
-
-## 更新與移除
-
-```bash
-npx skills@latest check
-npx skills@latest update -p
-npx skills@latest remove <技能名稱> -a claude-code
-```
-
-`check` 只查看有沒有新版和本機修改。更新前先看 [CHANGELOG.md](CHANGELOG.md) 有沒有標示「不相容」。
-
-安裝後的技能檔不要直接改，重新安裝時會被覆蓋；要改就改這個倉庫。安裝時會在專案留下 `skills-lock.json`，裡面記著來源；從本機資料夾安裝時會記到本機的相對路徑，別人的電腦上用不了。
+**`-g` 會裝到整台電腦**，並蓋掉每個專案裡的同名技能和指令。確定要這樣再加。其他選項、更新與移除在[安裝與設定](docs/guide/01-setup.md)。
 
 ## 搭配推薦
 
-這些是別人維護的技能，不裝也不影響上面的技能。
+別人維護的技能，不裝也不影響上面的流程。每個階段的完整清單在[搭配其他人的技能](docs/guide/08-companions.md)，最值得先裝的是：
 
 | 技能 | 什麼時候用 | 來源 |
 | --- | --- | --- |
-| `grilling`、`grill-me` | 還沒有要做事，只想把一個想法問到底 | `mattpocock/skills` |
-| `domain-modeling` | 整理專案名詞與架構決策 | `mattpocock/skills` |
+| `create-verification-skill` | 幫專案產生一個會操作真畫面、留下證據的技能，每個專案做一次 | `backnotprop/pstack` |
+| `maintain-verification-skill` | 畫面改了很多，或發版前，更新上面那個技能 | `backnotprop/pstack` |
+| `diagnosing-bugs` | 很難重現或一直修不好的 bug | `mattpocock/skills` |
+| `grilling` | 還沒有要做事，只想把一個想法問到底 | `mattpocock/skills` |
 | `prototype` | 用可以丟掉的小程式回答設計問題 | `mattpocock/skills` |
-| `teach` | 分多次學會一個概念 | `mattpocock/skills` |
 | `modern-web-guidance` | 做網頁畫面時查現行寫法 | `GoogleChrome/modern-web-guidance` |
-| `reflect` | 從一段對話找出該改進的技能 | `backnotprop/pstack` |
-| `automate-me` | 把個人工作習慣整理成技能 | `backnotprop/pstack` |
-
-安裝方式相同：`npx skills@latest add <來源>`，再勾選要的技能。
 
 ## 維護
 
