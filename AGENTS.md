@@ -39,7 +39,8 @@ A skill holds procedure. Project facts live in the project that installs it, so 
 | Change | Update together |
 | --- | --- |
 | Anything a user of the skills would notice | `CHANGELOG.md`, under `[未發布]` |
-| Add, rename or remove a skill | `.claude-plugin/marketplace.json`, `README.md`, `docs/guide/`, `evals/triggers.md`, the list above, every skill that calls it |
+| `README.md` | `README.en.md`, with the same sections, tables and commands |
+| Add, rename or remove a skill | `.claude-plugin/marketplace.json`, `README.md`, `README.en.md`, `docs/guide/`, `evals/triggers.md`, the list above, every skill that calls it |
 | Description | `evals/triggers.md`, then try the examples again |
 | What a skill does, asks or leaves behind | Its section and diagram in `docs/guide/`, written for the person using it |
 | Issue format | `docs/issue-format.md` and the templates in `.github/ISSUE_TEMPLATE/` |

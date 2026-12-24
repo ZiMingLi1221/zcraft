@@ -1,6 +1,52 @@
-# zcraft
+<div align="center">
 
-一套能裝進任何專案的 agent 技能：先規劃再動手、原子提交、文件有跡可循、解釋講得清前因後果。技能只寫做事的方法，專案自己的事實留在專案裡。
+<img src="docs/assets/zcraft.png" alt="頭上趴著一隻虎斑貓的人" width="180">
+
+<h1>zcraft</h1>
+
+<p><strong>讓 AI 先想清楚再動手，做完拿得出證據。</strong></p>
+
+<p>
+  <strong>繁體中文</strong> ｜ <a href="README.en.md">English</a>
+</p>
+
+<p>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent_Skills-3b1507?style=flat-square" alt="格式：Agent Skills"></a>
+  <img src="https://img.shields.io/badge/tested_in-Claude_Code-93827a?style=flat-square" alt="在 Claude Code 測試過">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-更新日誌-a3b18a?style=flat-square" alt="更新日誌"></a>
+</p>
+
+<p>
+  <a href="#安裝">安裝</a> ·
+  <a href="#有哪些技能">有哪些技能</a> ·
+  <a href="docs/guide/README.md">使用指南</a> ·
+  <a href="docs/guide/07-recipes.md">常見問題</a>
+</p>
+
+</div>
+
+---
+
+嗨，這裡是 zcraft：我把平常和 AI 一起寫程式的做法，整理成一套可以裝進任何專案的技能。
+
+## 為什麼做這個
+
+AI 寫程式很快，但用久了常會遇到這些事。zcraft 就是為了解決它們：
+
+| 常遇到的困擾 | zcraft 怎麼幫你 |
+| --- | --- |
+| 還沒弄懂需求就開始改 | 先查程式現況，把要你決定的事問清楚，寫成計畫再動手 |
+| 說「做好了」，卻不知道是真是假 | 每個結果都附證據；沒驗證的就老實說沒驗證 |
+| bug 用猜的，越修越多 | 先重現、找到原因，才開始修 |
+| 改好一個地方，弄壞另一個 | 先寫下哪些行為不能變，風險高的再另派代理想辦法弄壞它 |
+| 對話太長，或隔天就忘了做到哪 | 進度寫在檔案裡，開新對話說「接著做」就好 |
+| 每換一個專案都要重新交代一次 | 掃描一次專案就記住，指令和規則留在那個專案裡 |
+
+合併這種重要的事，永遠由你決定。
+
+## 怎麼運作
+
+你只要說想改什麼，其他的它會一步一步接下去：
 
 ```mermaid
 flowchart LR
@@ -13,46 +59,55 @@ flowchart LR
     fix --> merge(["你決定合併"])
 ```
 
-改程式時從 `blueprint` 開始，其餘由流程接手；每個技能也能單獨使用。**怎麼用、流程圖與常見問題在[使用指南](docs/guide/README.md)。**
+例如直接這樣說：
 
-## 技能
+```text
+邀請連結過期時現在是一片空白，改成顯示「連結已過期」和重新申請的按鈕。沒過期的連結要維持原樣。
+```
 
-| 階段 | 技能 | 啟動 | 做什麼 | 留下什麼 |
-| --- | --- | --- | --- | --- |
-| 設定 | `setup-project` | 手動 | 掃描專案，記下指令、分支、文件位置、高風險路徑 | `.claude/project.md`、子代理檔 |
-| 設定 | `create-project-rules` | 手動 | 從程式與紀錄整理專案規則：技術棧、流程、PR、CI、業務 | `.claude/rules/` |
-| 設定 | `maintain-project-rules` | 自動 | 規則過期、重複犯錯或有新約定時，修單條規則 | 更新後的規則 |
-| 規劃 | `blueprint` | 自動 | 查事實、問決定、寫計畫，取得你的核准 | `plan.md` |
-| 實作 | `carry-out` | 自動 | 照核准的計畫分波實作、證明每個情境、找人攻擊高風險的部分、開 PR，再用 Auto-fix（預設開啟）把 CI 與審查的問題修到乾淨並分類回報；也能接續做到一半的計畫 | 程式、`report.md`、PR |
-| 實作 | `git-commit` | 自動 | 拆成原子提交，不加 AI 署名 | 提交 |
-| 交付 | `agent-code-review` | 自動 | 審查分支、PR 或還沒提交的修改，每個問題都查證過；修好後可以再審一次 | 審查報告，不改程式 |
-| 交付 | `write-pr` | 自動 | 寫或更新 PR 內文：改了什麼、改前改後的證據、合併風險、還沒驗證的 | PR 內文；你要求時才開 PR |
-| 文件 | `okf-docs` | 自動 | 寫報告、規格、交接，維護索引與紀錄 | OKF 文件 |
-| 解釋 | `unravel` | 自動 | 補齊因果，一次講一個主題，讓人能做決定 | 只回話 |
-
-手動技能要自己輸入 `/名稱`；自動技能會依情況啟動，也可以手動輸入。
+小修改說明後就直接做，大改動會等你核准。每一步的細節和更多流程圖，都在[使用指南](docs/guide/README.md)。
 
 ## 安裝
 
-需要 Node.js 22.20 以上，並先登入 Git 或 `gh`（私有倉庫）。在**目標專案的資料夾**執行，會列出技能讓你勾選：
+需要 Node.js 22.20 以上，並先登入 Git 或 `gh`（目前是私有倉庫）。到**你的專案資料夾**執行，再勾選想要的技能：
 
 ```bash
 npx skills@latest add ZiMingLi1221/zcraft
 ```
 
-指定要裝給哪個工具，把 `<agent>` 換成工具代號，例如 `claude-code`、`codex`、`cursor`：
+想指定裝給哪個工具，把 `<agent>` 換成工具代號，例如 `claude-code`、`codex`、`cursor`：
 
 ```bash
 npx skills@latest add ZiMingLi1221/zcraft -a <agent>
 ```
 
-裝好後開新對話，輸入 `/setup-project`，之後直接說要做什麼。
+裝好後開一個新對話，輸入 `/setup-project` 讓它認識你的專案，之後就能直接說要做什麼了。
 
-**`-g` 會裝到整台電腦**，並蓋掉每個專案裡的同名技能和指令。確定要這樣再加。其他選項、更新與移除在[安裝與設定](docs/guide/01-setup.md)。
+> [!WARNING]
+> `-g` 會裝到整台電腦，並蓋掉每個專案裡同名的技能和指令。確定要這樣再加。
+
+其他選項、更新與移除在[安裝與設定](docs/guide/01-setup.md)。
+
+## 有哪些技能
+
+「自動」會依你說的話啟動，「手動」要自己輸入 `/名稱`。每個都能單獨使用。
+
+| 階段 | 技能 | 啟動 | 幫你做什麼 | 留下什麼 |
+| --- | --- | --- | --- | --- |
+| 設定 | `setup-project` | 手動 | 掃描專案，記下指令、分支、文件位置和高風險的地方 | `.claude/project.md`、子代理檔 |
+| 設定 | `create-project-rules` | 手動 | 從程式與紀錄整理出專案規則 | `.claude/rules/` |
+| 設定 | `maintain-project-rules` | 自動 | 規則過期、同樣的錯一再發生，或你有新約定時，修那一條 | 更新後的規則 |
+| 規劃 | `blueprint` | 自動 | 看是哪種工作、多大、風險多高，查清楚後寫計畫 | `plan.md` |
+| 實作 | `carry-out` | 自動 | 照計畫做完並逐項證明，開 PR 後用 Auto-fix（預設開啟）修到乾淨 | 程式、`report.md`、PR |
+| 實作 | `git-commit` | 自動 | 把修改拆成一筆一件事的提交，不加 AI 署名 | 提交 |
+| 交付 | `agent-code-review` | 自動 | 審查修改，只回報查證過的問題 | 審查報告，不改程式 |
+| 交付 | `write-pr` | 自動 | 寫一份不用看對話也能審的 PR 說明 | PR 內文；你要求時才開 PR |
+| 文件 | `okf-docs` | 自動 | 寫報告、規格、交接，並維護索引 | 內部文件 |
+| 解釋 | `unravel` | 自動 | 把一件事從原因講到結果，讓你能做決定 | 只回話 |
 
 ## 搭配推薦
 
-別人維護的技能，不裝也不影響上面的流程。每個階段的完整清單在[搭配其他人的技能](docs/guide/08-companions.md)，最值得先裝的是：
+這些是別人維護的好用技能，不裝也不影響 zcraft。完整清單在[搭配其他人的技能](docs/guide/08-companions.md)，可以先從這幾個開始：
 
 | 技能 | 什麼時候用 | 來源 |
 | --- | --- | --- |
@@ -65,7 +120,7 @@ npx skills@latest add ZiMingLi1221/zcraft -a <agent>
 
 ## 維護
 
-規則與流程在 [AGENTS.md](AGENTS.md)，每一版的差別在 [CHANGELOG.md](CHANGELOG.md)，發現技能有問題時照 [Issue 規則與格式](docs/issue-format.md)記錄。修改後執行：
+想改 zcraft 本身，先看 [AGENTS.md](AGENTS.md)。每一版改了什麼在[更新日誌](CHANGELOG.md)，發現技能有問題就照 [Issue 規則與格式](docs/issue-format.md)記下來。改完執行：
 
 ```bash
 node scripts/check-skills.mjs
