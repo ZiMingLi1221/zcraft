@@ -49,13 +49,24 @@ For **a concept or design**:
 - Show real values, names and messages from the case instead of describing them.
 - Mark the certainty: checked (with the source), inferred, or not known.
 
-Add a picture only when it carries what sentences cannot:
+## Draw what has to be seen
 
-| Content | Form |
+Draw when the user would otherwise have to hold several things in mind at once: an order with branches, what sits inside what, or a mechanism. When one or two sentences say it, do not draw.
+
+What the user asks decides the form, not the subject:
+
+| Question | Form |
 | --- | --- |
-| Causes, data flow, order of events | Arrows, `A → B → C`, or a small sequence |
-| Files and structure | Tree, with a few words beside each entry |
-| Options, before and after | Table |
+| What happens, in what order, who decides | Flow |
+| What is it made of, where is it | Structure: a tree, or parts inside their container |
+| How does it really work | The mechanism itself in one real case, before and after; not boxes with arrows |
+| What keeps repeating | One step at a time, ending with where it returns to |
+| Which option, what changed | Table |
+
+- One idea and about five parts in each picture. Split a larger one, and say what each picture adds.
+- Short labels in the picture, the explanation in the text around it. Close with the conclusion in one sentence, without retelling the picture.
+- With a drawing tool, draw first and write the whole answer after the last picture, starting with the conclusion. Text before a tool call may never reach the user.
+- Use a drawing tool when the session has one that shows pictures in the reply, otherwise plain text. Before drawing with a tool or in Mermaid, read [references/diagrams.md](references/diagrams.md).
 
 ## When it did not land
 
