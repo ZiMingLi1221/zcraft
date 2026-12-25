@@ -35,7 +35,14 @@ const repo = (label, edits, message) =>
 
 const add = (line) => (text) => `${text}\n${line}\n`
 const gc = 'skills/build/git-commit/SKILL.md'
-const cl = 'CHANGELOG.md'
+
+// A changelog of its own, so that these cases still hold after a release.
+const sample = '# Log\n\n## [未發布]\n\n### 新增\n\n- 倉庫：新的\n\n## [0.1.0] - 2026-12-24\n\n### 新增\n\n- 倉庫：第一版\n'
+const log = (label, edit, message) => {
+  const text = edit(sample)
+  if (message !== null) assert.notEqual(text, sample, `${label}: the edit changed nothing`)
+  repo(`log: ${label}`, [['CHANGELOG.md', () => text]], message)
+}
 
 repo('the repository as it is', [], null)
 repo('private name', [[gc, add('used at Secret-Client')]], 'private-names')
@@ -62,11 +69,11 @@ repo('bad project heading', [['skills/setup/setup-project/assets/project.md', (s
 repo('bad project heading, first of a list', [['skills/setup/setup-project/assets/project.md', (s) => s.replace('## Risk', '## Hazards')]], 'template lacks: Risk')
 repo('no trigger example', [['evals/triggers.md', (s) => s.replace('## unravel', '## unravl')]], 'under "## unravel"')
 repo('missing in readme', [['README.md', (s) => s.replaceAll('`unravel`', 'unravel')]], 'does not list unravel')
-repo('log: ok with more versions', [[cl, (s) => s.replace('## [0.1.0]', '## [0.10.0] - 2027-01-02\n\n### 變更\n\n- **不相容** `blueprint`：改了。升級：重寫。\n\n### 修正\n\n- 倉庫：修了。\n\n## [0.9.1] - 2027-01-01\n\n### 修正\n\n- 倉庫：修了。\n\n## [0.1.0]')]], null)
-repo('log: no unreleased', [[cl, (s) => s.replace('## [未發布]\n', '')]], 'first section')
-repo('log: bad version', [[cl, (s) => s.replace('## [0.1.0]', '## [v0.1]')]], 'must look like')
-repo('log: wrong order', [[cl, (s) => s.replace('## [0.1.0]', '## [0.0.9] - 2027-01-01\n\n### 修正\n\n- 倉庫：x\n\n## [0.1.0]')]], 'must be older')
-repo('log: same version twice', [[cl, (s) => s.replace('## [0.1.0]', '## [0.1.0] - 2027-01-01\n\n### 修正\n\n- 倉庫：x\n\n## [0.1.0]')]], 'must be older')
-repo('log: unknown category', [[cl, (s) => s.replace('### 新增', '### 優化')]], 'may only use')
-repo('log: entry without subject', [[cl, (s) => s.replace('- 倉庫：', '- ')]], 'entry must start')
-repo('log: incompatible without upgrade', [[cl, (s) => s.replace('- 倉庫：', '- **不相容** 倉庫：')]], '升級')
+log('ok with more versions', (s) => s.replace('## [0.1.0]', '## [0.10.0] - 2027-01-02\n\n### 變更\n\n- **不相容** `blueprint`：改了。升級：重寫。\n\n### 修正\n\n- 倉庫：修了。\n\n## [0.9.1] - 2027-01-01\n\n### 修正\n\n- 倉庫：修了。\n\n## [0.1.0]'), null)
+log('no unreleased', (s) => s.replace('## [未發布]\n', ''), 'first section')
+log('bad version', (s) => s.replace('## [0.1.0]', '## [v0.1]'), 'must look like')
+log('wrong order', (s) => s.replace('## [0.1.0]', '## [0.0.9] - 2027-01-01\n\n### 修正\n\n- 倉庫：x\n\n## [0.1.0]'), 'must be older')
+log('same version twice', (s) => s.replace('## [0.1.0]', '## [0.1.0] - 2027-01-01\n\n### 修正\n\n- 倉庫：x\n\n## [0.1.0]'), 'must be older')
+log('unknown category', (s) => s.replace('### 新增', '### 優化'), 'may only use')
+log('entry without subject', (s) => s.replace('- 倉庫：', '- '), 'entry must start')
+log('incompatible without upgrade', (s) => s.replace('- 倉庫：', '- **不相容** 倉庫：'), '升級')

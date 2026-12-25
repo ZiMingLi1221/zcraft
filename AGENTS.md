@@ -52,7 +52,7 @@ Before changing how something works, read [docs/decisions.md](docs/decisions.md)
 | `rule-format.md` | Both copies, in `create-project-rules` and `maintain-project-rules` |
 
 1. Start from a run that went wrong or a repeated correction. Unless it is fixed on the spot, record it as an issue by [docs/issue-format.md](docs/issue-format.md); show the text to the user before posting it. Fix it with a script or check when one can catch it; otherwise change the text, and remove what it replaces.
-2. Update the files in the table, then run `node scripts/check-skills.mjs`. After a change to a script, also `node --test scripts/tests/*.test.mjs`. CI runs both, and `scripts/check-install.mjs`; a weekly job runs `check-links.mjs` and `check-diagrams.mjs`.
+2. Update the files in the table, then run `node scripts/check-skills.mjs`. After a change to a script, and before every release, also `node --test scripts/tests/*.test.mjs`. CI runs both, and `scripts/check-install.mjs`; a weekly job runs `check-links.mjs` and `check-diagrams.mjs`.
 3. Try the skill once in a throwaway project, without `-g`: a global install overrides same-named skills in every project.
 4. Commit as `<type>(<skill>): <subject>`, no AI attribution, with the changelog entry in the same commit. Pushing or creating a remote needs the user's approval.
 
