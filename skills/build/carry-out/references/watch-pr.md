@@ -68,3 +68,5 @@ Merge only after the user approved this pull request; Auto-fix is no such approv
 - its text matches the change, with evidence and attack filled in
 
 If one of these fails, say which, and do not merge.
+
+`plan.md` and `report.md` are complete before the merge. Nothing is written to them afterwards.

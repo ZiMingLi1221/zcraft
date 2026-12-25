@@ -23,9 +23,9 @@
     },
     {
       "name": "ship",
-      "description": "Review the change and hand it over",
+      "description": "Review the change, hand it over, clean up and release",
       "source": "./",
-      "skills": ["./skills/ship/write-pr", "./skills/ship/agent-code-review"]
+      "skills": ["./skills/ship/write-pr", "./skills/ship/agent-code-review", "./skills/ship/wrap-up", "./skills/ship/release"]
     },
     {
       "name": "docs",

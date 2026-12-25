@@ -52,7 +52,7 @@ Otherwise call the Skill tool with "agent-code-review"; if it is not installed, 
 
 Call the Skill tool with "write-pr"; if it is not installed, write what changed, the evidence for each scenario, the attack, the risk and what is not verified. Pushing and opening need the user's word, or `Allowed without asking`. When you ask, say that Auto-fix is on by default: after the push you fix, commit and push on your own until the pull request is clean, unless the user says no.
 
-Then follow [references/watch-pr.md](references/watch-pr.md): turn on Auto-fix, wait for CI and the review, fix what is confirmed, report by category, and check again before a merge. Merging needs the user's approval each time.
+Then follow [references/watch-pr.md](references/watch-pr.md): turn on Auto-fix, wait for CI and the review, fix what is confirmed, report by category, and check again before a merge. Merging needs the user's approval each time. Once it is merged, call the Skill tool with "wrap-up"; if it is not installed, list the branch and the worktree that can go, and delete them only after the user agrees.
 
 ## 7. Report
 

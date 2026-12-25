@@ -23,7 +23,9 @@ flowchart TD
     end
 
     fix --> merge{"你同意合併"}
-    merge --> done(["完成"])
+    merge --> wrap["wrap-up<br/>清掉分支與工作樹"]
+    wrap --> done(["完成"])
+    done -.->|"累積夠了，你輸入 /release"| release["release"]
 ```
 
 標示「你…」的菱形是要你決定的地方。分流的細節在[規劃](03-plan.md)。在工作分支上的本機提交不會另外問；推送和開 PR 會問，可以在 `project.md` 的 `Allowed without asking` 放寬；合併每次都會問。

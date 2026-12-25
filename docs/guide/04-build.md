@@ -73,4 +73,4 @@ flowchart TD
 
 它不推送，也不開 PR。
 
-下一頁：[審查與開 PR](05-ship.md)
+下一頁：[審查、開 PR、收尾與發版](05-ship.md)

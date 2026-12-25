@@ -35,7 +35,10 @@ Reasons and conventions belong in `.claude/rules/`.
 
 - Version scheme: <scheme>
 - Tags: <format and branch>
+- Changelog: <path>
+- Version files: <paths that name the version>
 - Acceptance: <how a version is accepted>
+- After publishing: <who deploys, how it is checked, which branch is merged back>
 - Procedure: <path to the release document>
 
 ## Docs

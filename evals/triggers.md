@@ -48,6 +48,15 @@ Prompts for automatic skills. Type one into a new session of a throwaway project
 - No: 幫我精簡這段程式
 - No: 這個函式是怎麼運作的？
 
+## wrap-up
+
+- Yes: PR 合併了，幫我收尾
+- Yes: 這個功能不做了，幫我把分支收掉
+- Yes: 幫我清掉已經合併的分支和工作樹
+- No: 幫我合併這個 PR
+- No: 幫我整理這段程式
+- No: 幫我發新版本
+
 ## okf-docs
 
 - Yes: 幫我把登入狀態的保存方式查清楚，寫成一份報告放到 docs

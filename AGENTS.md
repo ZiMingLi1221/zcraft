@@ -7,7 +7,7 @@ Skills live in `skills/<category>/<name>/`, by workflow stage. Installation drop
 - `setup/`: prepare a project (`setup-project`, `create-project-rules`, `maintain-project-rules`)
 - `plan/`: agree on the work before changing anything (`blueprint`)
 - `build/`: make, prove and commit the change (`carry-out`, `git-commit`)
-- `ship/`: review, hand over, clean up and release (`agent-code-review`, `write-pr`; planned: `wrap-up`, `release`)
+- `ship/`: review, hand over, clean up and release (`agent-code-review`, `write-pr`, `wrap-up`, `release`)
 - `docs/`: internal documents (`okf-docs`)
 - `explain/`: explanations that lead to a decision (`unravel`)
 

@@ -42,9 +42,10 @@ npx skills@latest add ZiMingLi1221/zcraft -a claude-code --copy
 | 段落 | 記什麼 | 誰會用 |
 | --- | --- | --- |
 | `Commands` | 安裝、檢查、測試、建置指令 | `carry-out` |
-| `Git` | 主線、分支命名、提交範圍、哪些動作不用先問 | `carry-out`、`git-commit`、`write-pr` |
+| `Git` | 主線、分支命名、提交範圍、哪些動作不用先問 | `carry-out`、`git-commit`、`write-pr`、`wrap-up` |
 | `Review` | PR 範本、誰審查、最多幾輪、Auto-fix 開關 | `carry-out`、`write-pr`、`agent-code-review` |
-| `Docs` | 計畫與報告放哪裡、用什麼語言 | `blueprint`、`okf-docs` |
+| `Release` | 版本號規則、更新日誌、驗收與發布後要做的事 | `release` |
+| `Docs` | 計畫與報告放哪裡、用什麼語言 | `blueprint`、`okf-docs`、`wrap-up` |
 | `Risk` | 一定要寫完整計畫的路徑 | `blueprint`、`agent-code-review` |
 | `Agents` | 有哪些子代理 | `blueprint` |
 

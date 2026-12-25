@@ -45,7 +45,7 @@ AI writes code quickly, but use it for a while and the same things keep going wr
 | The chat gets too long, or tomorrow nobody knows where it stopped | Progress lives in files, so a new chat can simply continue |
 | Every new project needs the same explanations again | It scans the project once and keeps the commands and rules there |
 
-The big decisions, such as merging, are always yours.
+The big decisions, such as merging and releasing, are always yours.
 
 ## How it works
 
@@ -60,6 +60,7 @@ flowchart LR
     carry --> pr["write-pr"]
     pr --> fix["Auto-fix"]
     fix --> merge(["You decide to merge"])
+    merge --> wrap["wrap-up<br/>clean up"]
 ```
 
 For example:
@@ -115,6 +116,8 @@ Other options, updating and removing are covered in [the setup page](docs/guide/
 | Build | `git-commit` | Automatic | Splits changes into commits that each do one thing, without AI attribution | Commits |
 | Ship | `agent-code-review` | Automatic | Reviews a change and reports only problems it has confirmed | A review; no code is changed |
 | Ship | `write-pr` | Automatic | Writes a pull request that can be reviewed without reading the chat | The text; it opens the pull request only when you ask |
+| Ship | `wrap-up` | Automatic | Removes the branch and worktree after a merge, once it is sure that nothing gets lost; also puts away paused or canceled work | A short report |
+| Ship | `release` | Manual | Publishes a version one gate at a time, and follows it until it is deployed and merged back | The version, its changelog, a tracking issue |
 | Docs | `okf-docs` | Automatic | Writes reports, specifications and handoffs, and keeps their index | Internal documents |
 | Explain | `unravel` | Automatic | Explains something from cause to effect so that you can decide | A reply only |
 

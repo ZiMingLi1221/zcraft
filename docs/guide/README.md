@@ -10,7 +10,7 @@ zcraft 讓你只要說**想要什麼**和**怎樣算完成**，規劃、實作�
 | [2. 整體流程](02-workflow.md) | 技能怎麼接在一起、用哪些檔案交接、哪些時候要你決定 |
 | [3. 規劃](03-plan.md) | `blueprint`，依類型、大小、風險分流 |
 | [4. 實作與證明](04-build.md) | `carry-out`、`git-commit` |
-| [5. 審查與開 PR](05-ship.md) | `agent-code-review`、`write-pr`、Auto-fix |
+| [5. 審查、開 PR、收尾與發版](05-ship.md) | `agent-code-review`、`write-pr`、Auto-fix、`wrap-up`、`release` |
 | [6. 文件與解釋](06-docs-and-explain.md) | `okf-docs`、`unravel` |
 | [7. 常用說法與常見問題](07-recipes.md) | 可以直接複製的說法、容易踩到的坑 |
 | [8. 搭配其他人的技能](08-companions.md) | 每個階段可以搭配哪些技能 |
@@ -35,9 +35,11 @@ flowchart LR
     start -->|"只要提交"| commit["git-commit"]
     start -->|"檢查別人或自己的修改"| review["agent-code-review"]
     start -->|"寫 PR 或開 PR"| pr["write-pr"]
+    start -->|"合併後收尾、放棄某項工作"| wrap["wrap-up"]
+    start -->|"發新版本"| release["/release"]
     start -->|"寫報告、規格、交接"| docs["okf-docs"]
     start -->|"想知道為什麼"| why["unravel"]
     start -->|"專案第一次使用"| setup["/setup-project"]
 ```
 
-除了 `/setup-project` 和 `/create-project-rules` 要自己輸入，其他技能會依你說的話啟動。沒有啟動時，直接輸入 `/技能名稱`。
+除了 `/setup-project`、`/create-project-rules` 和 `/release` 要自己輸入，其他技能會依你說的話啟動。沒有啟動時，直接輸入 `/技能名稱`。
