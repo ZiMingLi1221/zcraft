@@ -30,7 +30,7 @@ For each merged branch, from outside its worktree:
 node <skill folder>/scripts/check-worktree.mjs <pull request number or branch>
 ```
 
-This check is the only protection: `git worktree remove` follows links and deletes the files behind them without a word, with or without `--force`. The script takes the path from Git, also looks into ignored folders, and stops when there is uncommitted work, a commit that exists only here, or a link that leads out of the worktree. Pass `--parent <folder>` when `Worktrees` names another folder. The script deletes nothing.
+Do not rely on Git for this: on Windows, older versions follow a junction out of the worktree and delete the files behind it without a word, with or without `--force`. The script takes the path from Git, also looks into ignored folders, and stops when there is uncommitted work, a commit that exists only here, or a link that leads out of the worktree. Pass `--parent <folder>` when `Worktrees` names another folder. The script deletes nothing.
 
 - **Blocked**: keep that worktree and its branch, and report the reason. Do not work around it.
 - **Ignored files are listed**: they are gone for good after the removal. Installed packages and build output can go. Local settings, data, notes and reports are named to the user first.
@@ -47,7 +47,7 @@ Then, for each one, written out in full, without wildcards or variables:
 2. `git branch -d <branch>`. After a squash or rebase merge Git refuses; use `-D` only if step 2 found the branch at the commit that was merged.
 3. `git push origin --delete <branch>`, only if the check says that the remote branch can be deleted, and right after it. The branch of a fork can share its name with another branch of this repository, and someone may have pushed since the merge.
 
-If part of the folder is left, do not delete it yourself, and write no script for it. Say what probably holds it, such as an open terminal, editor or server, and give the user the command with the full path for their shell.
+Look whether the folder is gone: Git can report success and still leave a folder that holds a junction. If part of it is left, do not delete it yourself, and write no script for it. Say what probably holds it, such as a junction, or an open terminal, editor or server, and give the user the command with the full path for their shell.
 
 ## 4. Bring the base branch up to date
 
