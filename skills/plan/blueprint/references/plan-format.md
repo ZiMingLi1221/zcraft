@@ -21,6 +21,8 @@ Keep this order. The short plan uses only the sections marked **S**. A section w
 | Verification **S** | `V` records |
 | Execution Process **S** | `Branch:`, `PRs:`, `Attack:`, `Walkthrough:` |
 
+`status` in the frontmatter says only whether the plan was approved: `draft` before, `stable` after. It does not change when the work is finished; the ticked tasks and the results show that. A plan that is dropped becomes `deprecated`.
+
 ## Records
 
 Each record is a level-3 heading, `### D1: <title>`, followed by its fields as list items. Tasks are checkboxes instead, so that they can be ticked: `- [ ] **T1: <title>**`, with the fields indented by two spaces.
