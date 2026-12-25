@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks a plan.md against references/plan-format.md. Read-only.
+// Checks a plan.md that is being written against references/plan-format.md. Read-only. Not for plans approved under an earlier format.
 // Usage: node check-plan.mjs <plan.md>    Exit 0 when valid, 1 on errors, 2 on wrong usage.
 import { existsSync, readFileSync } from 'node:fs'
 

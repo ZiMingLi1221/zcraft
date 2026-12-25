@@ -28,6 +28,8 @@ Keep this order. The short plan uses only the sections marked **S**. A section w
 
 `status` in the frontmatter says only whether the plan was approved: `draft` before, `stable` after. It does not change when the work is finished; the ticked tasks and the results show that. A plan that is dropped becomes `deprecated`.
 
+The format and `check-plan.mjs` apply to a plan while it is being written. A plan that was approved under an earlier version of the format stays as it is: it is carried out, reviewed and kept without the newer sections, and is not checked again. Do not run the script over a folder of old plans, in CI or in a hook.
+
 ## Records
 
 Each record is a level-3 heading, `### D1: <title>`, followed by its fields as list items. Tasks are checkboxes instead, so that they can be ticked: `- [ ] **T1: <title>**`, with the fields indented by two spaces.
