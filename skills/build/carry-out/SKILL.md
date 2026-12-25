@@ -22,7 +22,7 @@ Run the checks once before changing anything, so that failures that were already
 ## 2. Build, wave by wave
 
 1. **Prove first.** Before a `changed` scenario is implemented, write its test and see it fail, by the rules in [references/proof.md](references/proof.md).
-2. **Hand out the tasks.** Give a subagent its task, the full text of every record the task cites, and the rules for its files. Whoever implements does not edit the test. Subagents that work at the same time only edit files; installing, checks and commits stay with you. Without subagents, do the tasks in order.
+2. **Hand out the tasks.** Give a subagent its task, the rules for its files, and from the plan, in full: the introduction of Design, every record the task cites, the modules and test rows for its files with the facts they are based on, and Quality. Whoever implements does not edit the test. Subagents that work at the same time only edit files; installing, checks and commits stay with you. Without subagents, do the tasks in order.
 3. **Compare** the changed files with the plan. Account for any file that no task names.
 4. **Run the checks yourself**: `Verify` under `## Commands` in `.claude/project.md`, or type check, lint, test and build one by one.
    - Use the read-only form, and go on after a failure, so that one pass shows every problem.
@@ -58,6 +58,7 @@ Then follow [references/watch-pr.md](references/watch-pr.md): turn on Auto-fix, 
 
 Say what the user will notice, then:
 
+- each request (`U`) from Context: done, done differently, or not done
 - each scenario as `proven`, `not proven` or `undecided`, with its evidence
 - tasks dropped or done differently, and why
 - attack and review findings that are still open

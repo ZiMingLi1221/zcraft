@@ -48,7 +48,7 @@ Before changing how something works, read [docs/decisions.md](docs/decisions.md)
 | Issue format | `docs/issue-format.md` and the templates in `.github/ISSUE_TEMPLATE/` |
 | These steps | `CONTRIBUTING.md`, the short version for people |
 | `project.md` heading | Every skill that reads it |
-| `plan.md` format | `plan-format.md`, both skeletons and `check-plan.mjs` in `blueprint` |
+| `plan.md` format | `plan-format.md`, `plan-example.md`, both skeletons and `check-plan.mjs` in `blueprint` |
 | `rule-format.md` | Both copies, in `create-project-rules` and `maintain-project-rules` |
 
 1. Start from a run that went wrong or a repeated correction. Unless it is fixed on the spot, record it as an issue by [docs/issue-format.md](docs/issue-format.md); show the text to the user before posting it. Fix it with a script or check when one can catch it; otherwise change the text, and remove what it replaces.

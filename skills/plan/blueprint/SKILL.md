@@ -16,6 +16,8 @@ Until a full plan is approved, write nothing but the plan file and the throwaway
 
 Read the code, rules, history and documents that the request touches. Use the project's knowledge graph first if there is one. Anything that can be looked up is yours to find; ask the user only for decisions.
 
+Keep notes while reading, for each place that will change: path and symbol, what it does today with the actual values, and the search that shows who uses it. They go into the plan. What stays in the conversation is lost to the agent that builds the change and to its reviewer.
+
 Read `## Risk`, `## Docs` and `## Agents` in `.claude/project.md`. If the file is missing, use the defaults below and say so once.
 
 Done when you can name the files that will change, how they behave today, and who depends on them.
@@ -48,7 +50,7 @@ If a decision is open that changes the result, read [references/interview.md](re
 
 Folder: `<plans folder>/<YYYY-MM-DD>-<short-name>/plan.md`, where the plans folder comes from Docs, by default `docs/tasks`. Take the date, and the time for `generated.at`, from the system clock.
 
-Copy [assets/plan-full.md](assets/plan-full.md) or [assets/plan-short.md](assets/plan-short.md) and fill it in by the rules in [references/plan-format.md](references/plan-format.md). Headings and field labels stay in English; the content is in the user's language.
+Copy [assets/plan-full.md](assets/plan-full.md) or [assets/plan-short.md](assets/plan-short.md) and fill it in by the rules in [references/plan-format.md](references/plan-format.md). Headings and field labels stay in English; the content is in the user's language. Before writing a full plan, read [references/plan-example.md](references/plan-example.md): that is the level of detail to reach. A short plan stays short.
 
 Write each task so that it can be handed over alone: exact files, the change, what to leave untouched, and a condition that shows it is done. Name subagents from Agents, or `main` when there are none.
 
@@ -58,12 +60,14 @@ Then check the format and fix what it reports. The script is in this skill's fol
 node <skill folder>/scripts/check-plan.mjs <path to plan.md>
 ```
 
-Before showing the plan, reread it as the agent who has to carry it out. Every place where that agent would have to guess is a missing decision or fact.
+The script finds what is missing, not what is vague or wrong. Before showing the plan, reread it as the agent who has to carry it out: every place where that agent would have to guess is a missing decision, fact or value. For a full plan, also compare it with the user's messages: is every wish among the requests?
+
+**A full plan is read cold before the user sees it.** Start one new subagent that gets only the plan and the brief in [references/cold-read.md](references/cold-read.md), and close the gaps it finds. Planning includes this subagent, so start it without asking. Rereading the plan yourself does not replace it: you know the code and no longer see what is missing.
 
 ## 5. Get the go-ahead
 
 - **Short plan**: say in two or three sentences what will change and how it will be checked, link the plan, set `status: stable`, and start.
-- **Full plan**: link the plan and summarize what the user will notice, the decisions made for them, the largest risk, and anything that cannot be undone. Ask one question: whether to go ahead. Wait for the answer, then set `status: stable`.
+- **Full plan**: link the plan and summarize how each request is answered, what the user will notice, the decisions made for them, the largest risk, and anything that cannot be undone. Ask one question: whether to go ahead. Wait for the answer, then set `status: stable`.
 
 A request to change the plan is not an approval. Update the plan, check it again, and ask again.
 

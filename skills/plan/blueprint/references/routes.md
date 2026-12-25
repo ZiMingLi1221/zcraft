@@ -42,7 +42,7 @@ Apply the ones that fit, and record what they led to:
 
 | When | Do | Goes to |
 | --- | --- | --- |
-| Shared code changes, or the risk is high | Name the one fact that makes the change safe and run something that would fail if it were false. Reading the callers is not enough | Impact, Risks |
+| Shared code changes, or the risk is high | Name the one fact that makes the change safe and run something that would fail if it were false. Reading the callers is not enough | Impact, Quality, Risks |
 | The change crosses modules | Sketch two different shapes. Take the one where each piece of state has one owner and callers need to know least | Design, Decisions |
 | Something is added to a grown area | Remove what is no longer needed first, then add | An earlier wave |
 | The work has many steps | Order them so that each ends in a check, the riskiest unknown first | Implementation Tasks |

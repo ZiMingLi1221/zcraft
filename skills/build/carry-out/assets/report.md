@@ -11,6 +11,12 @@ generated: { by: "<agent>/<model>", at: "<YYYY-MM-DDThh:mm:ss+hh:mm>" }
 
 <what the user will notice, and whether everything is proven>
 
+## Requests
+
+| Request | Result | Evidence |
+| --- | --- | --- |
+| U1 | <done, done differently, or not done> | <S IDs, or the reason> |
+
 ## Proof
 
 Before this work: <checks that already failed | all checks passed>

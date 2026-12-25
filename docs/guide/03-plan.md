@@ -16,7 +16,8 @@ flowchart TD
     interview --> full["完整計畫"]
     open -->|"沒有"| full
     short --> start["說明後直接開始"]
-    full --> wait["等你核准"]
+    full --> cold["新代理只讀計畫找漏洞"]
+    cold --> wait["等你核准"]
     start --> carry["carry-out"]
     wait --> carry
 ```
@@ -92,12 +93,26 @@ flowchart LR
 
 | 段落 | 看什麼 |
 | --- | --- |
+| Context | 你提的每一點要求都有列出來嗎（`U1`、`U2`…），後面寫著由哪個情境或決定處理 |
 | Goal、Non-goals | 做的是不是你要的，有沒有多做 |
 | Scenarios | 每個情境改前、改後各是什麼。`changed` 是會變的，`unchanged` 是一定不能變的 |
 | Decisions | 代理替你做了哪些選擇，為什麼不選別的 |
 | Risks | `Door: one-way` 表示做了就回不來 |
 
-其他段落是給執行的代理看的，不必逐字讀。
+其他段落給執行的代理和審查者看，讓他們不用回頭問，也不用先打開程式：
+
+| 段落 | 寫什麼 |
+| --- | --- |
+| Current State | 要改的地方今天怎麼運作，附實際的值與出處 |
+| Impact | 誰會受影響，附搜尋指令與找到幾處 |
+| Design | 每個模組改哪個檔案的哪個部分、新的介面、資料怎麼走、刻意不處理什麼 |
+| Quality | 分層、錯誤處理、資安、資源釋放、相容與部署 |
+| Tests | 現有測試逐檔寫要不要改，新測試各證明什麼 |
+| Verification | 在哪些環境驗證、怎樣算通過，以及哪些環境這裡驗不了 |
+
+寫好後，會先請一個沒看過程式的新代理只讀計畫，把它會卡住、會誤解的地方補齊，再拿給你看。
+
+簡短計畫沒有這些段落，也不經過這一步，維持幾十行。想看完整計畫該寫多細，可以看[範例](../../skills/plan/blueprint/references/plan-example.md)。
 
 ## 怎麼說
 
