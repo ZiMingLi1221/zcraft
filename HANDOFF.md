@@ -1,7 +1,7 @@
 ---
 type: Handoff
 title: zcraft 交接
-description: 十個技能的實測結果、設計決定、還沒做的兩個技能與未驗證事項
+description: 十二個技能的實測結果、未驗證事項與還在試用的 hook
 status: draft
 tags: [skills, handoff]
 generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
@@ -9,7 +9,7 @@ generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
 
 # zcraft 交接
 
-十個技能已寫好並實測；`wrap-up`、`release` 等原工作流節點 7（收尾與發版）定案後再寫。倉庫在 GitHub 上公開。
+十二個技能都已寫好並實測，倉庫在 GitHub 上公開。
 
 技能清單與安裝方式在 `README.md`，寫作規則與維護流程在 `AGENTS.md`，這裡不重複。全部完成後刪除本文件。
 
@@ -17,7 +17,7 @@ generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
 
 | 項目 | 結果 |
 | --- | --- |
-| `node scripts/check-skills.mjs` | 10 個技能，沒有錯誤 |
+| `node scripts/check-skills.mjs` | 12 個技能，沒有錯誤 |
 | 故意改壞內容，看兩支腳本抓不抓得到 | 53 種全部抓到；9 種正常內容都通過 |
 | `claude plugin validate . --strict` | 通過（只驗分組檔，不看技能檔） |
 | `npx skills add <路徑> -l` | 分組為 Build、Docs、Explain、Plan、Setup |
@@ -48,6 +48,9 @@ generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
 | `carry-out`、`blueprint` 的觸發 | 14 次都符合。小修改在可以編輯的環境裡常跳過規劃（舊描述 5 次有 3 次），描述寫明「一行的修正也算」後 6 次都啟動 |
 | `blueprint` 的分流 | 八種要求各跑一次，都選對：原因不明的 bug 與變慢先重現並找出原因；原因已知的 bug 先加會失敗的測試；重構全部是 `unchanged`；一行的權限修改走完整計畫並先問；加 CI 走完整計畫；小修改走簡短計畫；想先看效果的做原型（當時裝著別人的 `prototype`，由它接手）。另外 5 個例句共 11 次，啟動的技能都符合 |
 | 分流後的攻擊與提交 | 修正前同一句話跑三次，兩次列了攻擊目標卻沒派代理、一次判定不用攻擊，一次沒有提交。修正後跑兩次，都有列目標、有提交，測試、實作、攻擊各由不同代理做，也都另外找到兩個會看到別人訂單的情況 |
+| `wrap-up` | 四種情況各跑一次。已合併：先指出 `.env.local` 會弄丟並詢問，同意後刪掉工作樹與兩端分支。工作樹裡有連結指到外面：擋下，外部檔案沒事。取消：列出會弄丟的提交與檔案，同意後才刪，計畫留在本機封存。暫停：寫下停在哪並提交，什麼都沒刪 |
+| `wrap-up` 的觸發 | 6 個例句共 11 次，都符合 |
+| `release` | 沒有 Release 段落時停下來提出設定。有設定時走到打 tag 前：指出計畫打勾但程式裡沒有的功能，更新日誌與版本標示改好、檢查通過後停下來問 |
 
 量觸發時要允許編輯：停用編輯工具會讓模型更常先叫技能，數字偏高。表中其他技能的觸發次數是在停用編輯時量的。
 
@@ -59,6 +62,8 @@ generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
 - 規則載入：Claude Code 不載入暫存區裡的規則檔，所以沒有直接測技能產生的檔案。第一個使用的專案的載入紀錄顯示，同樣的 `paths` 格式會在讀到符合的檔案時載入，沒有 `paths` 的每次都載入。
 - 真實專案副本沒有安裝相依套件，所以檢查指令沒有實跑；也沒有在副本上跑 `blueprint`。
 - 沒有在其他 agent 工具裡執行過技能。
+- `wrap-up` 沒有在真的 GitHub PR 上確認過合併狀態，也沒有遇過刪到一半留下殘留；測試的遠端是本機資料夾，合併是用提交紀錄確認的。
+- `release` 沒有實際打過 tag、寫過 GitHub 的發布草稿、開過追蹤 issue；`check-release.mjs` 讀取草稿的部分只試過「讀不到」的情況。
 - `carry-out` 沒有在真的 PR 上等過 CI 與審查，也沒有實際開過工具內建的 Auto-fix；只驗過拿到結果後怎麼修正與回報，推送的對象是本機資料夾。合併前核對、工作樹與瀏覽器操作也還沒實跑。
 - `write-pr` 沒有在 GitHub 上真的開過 PR；測試用的遠端是本機資料夾，只驗到推送與給出文字。
 - `agent-code-review` 沒有在 CI 裡跑過，也沒有真的貼過 PR 留言、讀過 PR 上的前一輪審查或 `report.md` 裡的紀錄。
@@ -66,17 +71,6 @@ generated: { by: "claude/opus", at: "2026-12-25T04:56:53+08:00" }
 ## 設計決定
 
 在 [docs/decisions.md](docs/decisions.md)。
-
-## 之後的兩個技能
-
-| 技能 | 必須包含 | 可參考 |
-| --- | --- | --- |
-| `wrap-up` | 用 PR 狀態確認已合併，不只看本機分支；工作樹清單從 git 取得；有未提交內容就停下來問；先列確切名稱、問一次再刪，`project.md` 已授權才直接刪；合併後的指令讀 `project.md` | pstack `worktree-cleanup` |
-| `release` | 每一關：做什麼、怎樣算過、沒過怎麼辦；沒有 Release 設定就停下來問；tag 用過不重用；發布後把修正帶回主線 | Keep a Changelog、SemVer |
-
-`write-pr` 的 `## Attack` 三種寫法對應攻擊的狀態：`none`、`not run`、`Safety fact`。`agent-code-review` 每輪寫進 `report.md` 的 `## Review`。`carry-out` 照這兩個格式讀寫。
-
-`wrap-up` 結束時，如果同一個錯被糾正過兩次，呼叫 `maintain-project-rules`。寫好後，把 `carry-out` 的結尾接到它。
 
 ## 檢查指令與 hook
 
