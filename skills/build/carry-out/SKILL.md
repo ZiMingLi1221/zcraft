@@ -17,7 +17,7 @@ Read all of `plan.md`, and `report.md` beside it if there is one. Start at the f
 
 Take commands, branch rules and `Allowed without asking` from `.claude/project.md`, or detect them. Create the branch named in Execution Process, in a separate worktree when `Worktrees` says so or when the checkout holds other people's changes.
 
-Run the checks once before changing anything, so that failures that were already there can be told from new ones. For a full plan, copy [assets/report.md](assets/report.md) to `report.md`. A short plan keeps its results in `plan.md`, and gets a report only when there is an attack to record.
+Run the checks once before changing anything, so that failures that were already there can be told from new ones. For a full plan, copy the `Report template` from `.claude/project.md`, or [assets/report.md](assets/report.md), to `report.md`. Add the sections Proof, Attack and Review if the project's template has nothing for them: other skills read them. A short plan keeps its results in `plan.md`, and gets a report only when there is an attack to record.
 
 ## 2. Build, wave by wave
 

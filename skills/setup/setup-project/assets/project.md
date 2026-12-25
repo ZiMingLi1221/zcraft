@@ -44,6 +44,7 @@ Reasons and conventions belong in `.claude/rules/`.
 ## Docs
 
 - Plans and reports: <folder, default docs/tasks>
+- Report template: <path, or none>
 - Documentation language: <language>
 - Extension key prefix: <x-name>
 

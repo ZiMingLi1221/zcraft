@@ -19,7 +19,7 @@ Collect a value and its source for every line of [assets/project.md](assets/proj
 - Package manifests, lockfiles, task runners, and the CI workflows, which show the commands that really gate a merge
 - Commit-message configuration and `git log --oneline -30`, for scopes, prefixes and language
 - `git symbolic-ref refs/remotes/origin/HEAD` for the base branch, and the merge commits on it for the merge method
-- Pull request template, release workflows, tags, changelog, files that name the version, and the folder where plans and reports already go
+- Pull request and report templates, release workflows, tags, changelog, files that name the version, and the folder where plans and reports already go
 - `.claude/agents/`, `.claude/skills/`, `.claude/commands/`
 
 Name environment files, but leave their values unread.
