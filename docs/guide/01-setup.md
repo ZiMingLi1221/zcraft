@@ -33,6 +33,8 @@ npx skills@latest add ZiMingLi1221/zcraft -a claude-code --copy
 
 要固定版本就寫 `ZiMingLi1221/zcraft@v0.2.0`。從本機資料夾安裝就寫這個倉庫的完整路徑，但之後不能用 `update` 更新，改完要重裝。
 
+專案已經有同名的技能時，安裝會蓋掉它。先用 `--skill` 只裝名稱不衝突的，把舊技能裡屬於專案的內容搬進 `project.md` 與規則，再移除舊的、裝新的。
+
 目前只在 Claude Code 實際執行過這些技能。
 
 ## `setup-project`：記下專案的值

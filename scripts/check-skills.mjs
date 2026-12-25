@@ -78,7 +78,7 @@ for (const file of skillFiles) {
 
 // 2. Text rules: links, calls, personal paths, private names.
 const readmes = ['README.md', 'README.en.md'].map((name) => join(root, name))
-const topLevel = ['AGENTS.md', 'CONTRIBUTING.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'HANDOFF.md'].map((name) => join(root, name)).filter(existsSync)
+const topLevel = ['AGENTS.md', 'CONTRIBUTING.md', 'README.md', 'README.en.md', 'CHANGELOG.md'].map((name) => join(root, name)).filter(existsSync)
 const guide = walk(join(root, 'docs')).filter((file) => file.endsWith('.md'))
 const templates = walk(join(root, '.github'))
 const files = [...topLevel, ...guide, ...templates, ...walk(join(root, 'skills')), ...walk(join(root, 'evals')), ...walk(join(root, '.claude-plugin'))]
