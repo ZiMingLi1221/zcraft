@@ -107,6 +107,50 @@ test('a branch in the main checkout needs a switch first', () => {
   blocked(check(repo, 'feature/d', '--base', 'main'), 'main checkout')
 })
 
+const publish = ({ folder, repo }) => {
+  git(folder, 'init', '-q', '--bare', 'remote.git')
+  git(repo, 'remote', 'add', 'origin', join(folder, 'remote.git'))
+  git(repo, 'push', '-q', 'origin', 'main', 'feature/a')
+}
+
+test('the remote branch can go when it is at the merged commit', () => {
+  const made = setup()
+  publish(made)
+  const result = check(made.repo, 'feature/a', '--base', 'main')
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /Remote branch: origin\/feature\/a is at the same commit and can be deleted/)
+})
+
+test('the remote branch stays when something else was pushed to it', () => {
+  const made = setup()
+  publish(made)
+  git(made.repo, 'push', '-q', '--delete', 'origin', 'feature/a')
+  git(made.repo, 'push', '-q', 'origin', 'main:refs/heads/feature/a')
+  assert.match(check(made.repo, 'feature/a', '--base', 'main').stdout, /Remote branch: leave it\. origin\/feature\/a is at/)
+})
+
+test('a remote branch that is gone or cannot be read is not offered', () => {
+  const made = setup()
+  assert.match(check(made.repo, 'feature/a', '--base', 'main').stdout, /Remote branch: leave it\. origin could not be read/)
+  publish(made)
+  git(made.repo, 'push', '-q', '--delete', 'origin', 'feature/a')
+  assert.match(check(made.repo, 'feature/a', '--base', 'main').stdout, /Remote branch: already gone/)
+})
+
+test('a blocked branch does not offer its remote branch', () => {
+  const made = setup()
+  publish(made)
+  writeFileSync(join(made.tree, 'new.txt'), 'x')
+  const result = check(made.repo, 'feature/a', '--base', 'main')
+  assert.equal(result.status, 1)
+  assert.doesNotMatch(result.stdout, /can be deleted/)
+})
+
+test('the base branch is never cleaned up', () => {
+  const { repo } = setup()
+  blocked(check(repo, 'main', '--base', 'main'), 'is the base branch')
+})
+
 test('a path, a missing branch and no argument are wrong use', () => {
   const { repo, tree } = setup()
   for (const args of [[tree], ['feature/none'], []]) assert.equal(check(repo, ...args, '--base', 'main').status, 2)

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Says whether the worktree of a merged branch can be removed without losing anything. Read-only: it deletes nothing.
-// Usage: node check-worktree.mjs <pull request number | branch> [--base origin/main] [--parent <folder that holds the worktrees>]
+// Usage: node check-worktree.mjs <pull request number | branch> [--base origin/main] [--parent <folder that holds the worktrees>] [--remote origin]
 // Exit 0: safe, and the exact path is printed. Exit 1: blocked, with every reason. Exit 2: wrong use.
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readlinkSync, realpathSync } from 'node:fs'
@@ -13,6 +13,7 @@ const option = (name) => {
 }
 const parentOption = option('--parent')
 const baseOption = option('--base')
+const remote = option('--remote') ?? 'origin'
 const target = args[0]
 const run = (command, ...rest) => {
   const { status, stdout, stderr } = spawnSync(command, rest, { encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -43,7 +44,7 @@ if (existsSync(target) && worktrees.some(({ path }) => existsSync(path) && realp
 
 const reasons = []
 let ignored = []
-const fields = 'number,state,headRefName,headRefOid,baseRefName'
+const fields = 'number,state,headRefName,headRefOid,baseRefName,isCrossRepository'
 let pull = null
 if (/^\d+$/.test(target)) {
   const view = run('gh', 'pr', 'view', target, '--json', fields)
@@ -59,12 +60,25 @@ if (!pull) {
   pull = pulls.find(({ state }) => state === 'OPEN') ?? pulls.find(({ state, headRefOid }) => state === 'MERGED' && headRefOid === tip) ?? pulls[0] ?? null
 }
 
+const defaultBranch = git('symbolic-ref', '--short', `refs/remotes/${remote}/HEAD`).out
+if ([defaultBranch, baseOption, pull?.baseRefName].some((name) => name && [branch, `${remote}/${branch}`].includes(name))) reasons.push(`${branch} is the base branch`)
+
+// The remote branch is judged on its own: the same name can stand for something else there.
+const heads = git('ls-remote', '--heads', remote, `refs/heads/${branch}`)
+const remoteTip = heads.out.split(/\s/)[0]
+let remoteBranch
+if (pull?.isCrossRepository) remoteBranch = `leave it. The pull request came from a fork, so a branch ${branch} on ${remote} is not the one that was merged`
+else if (!heads.ok) remoteBranch = `leave it. ${remote} could not be read`
+else if (!remoteTip) remoteBranch = 'already gone'
+else if (remoteTip !== tip) remoteBranch = `leave it. ${remote}/${branch} is at ${remoteTip.slice(0, 9)}, not at ${tip.slice(0, 9)}: someone may have pushed to it`
+else remoteBranch = `${remote}/${branch} is at the same commit and can be deleted`
+
 // Merged, and nothing that exists only here.
 if (pull) {
   if (pull.state !== 'MERGED') reasons.push(`pull request ${pull.number} is ${pull.state}, not merged`)
   else if (pull.headRefOid !== tip) reasons.push(`the branch is at ${tip.slice(0, 9)}, but pull request ${pull.number} was merged at ${pull.headRefOid.slice(0, 9)}: there may be commits that exist only here`)
 } else {
-  const base = baseOption ?? git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD').out
+  const base = baseOption ?? defaultBranch
   if (!base) reasons.push('no pull request was found and the base branch is unknown: pass --base')
   else if (!git('merge-base', '--is-ancestor', tip, base).ok) reasons.push(`no merged pull request was found, and ${base} does not contain ${tip.slice(0, 9)}`)
 }
@@ -122,6 +136,7 @@ report(`Worktree: ${path}`)
 function report(first) {
   console.log(first)
   console.log(`Branch: ${branch} at ${tip.slice(0, 9)}${pull ? `, pull request ${pull.number} ${pull.state}` : ''}`)
+  console.log(`Remote branch: ${reasons.length > 0 ? 'leave it. See the reasons below' : remoteBranch}`)
   if (ignored.length > 0) console.log(`Ignored files that would be lost for good:\n${ignored.map((line) => `    ${line}`).join('\n')}`)
   if (reasons.length > 0) {
     console.error(`\nBlocked:\n${reasons.map((reason) => `- ${reason}`).join('\n')}`)

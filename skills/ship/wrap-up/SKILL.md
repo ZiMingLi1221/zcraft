@@ -45,7 +45,7 @@ Then, for each one, written out in full, without wildcards or variables:
 
 1. Run the check of step 2 again if anything ran in the worktree since, then `git worktree remove "<path it printed>"`. If Git refuses, report why and leave the folder; do not add `--force`.
 2. `git branch -d <branch>`. After a squash or rebase merge Git refuses; use `-D` only if step 2 found the branch at the commit that was merged.
-3. `git push origin --delete <branch>`, if the remote branch still exists.
+3. `git push origin --delete <branch>`, only if the check says that the remote branch can be deleted, and right after it. The branch of a fork can share its name with another branch of this repository, and someone may have pushed since the merge.
 
 If part of the folder is left, do not delete it yourself, and write no script for it. Say what probably holds it, such as an open terminal, editor or server, and give the user the command with the full path for their shell.
 
