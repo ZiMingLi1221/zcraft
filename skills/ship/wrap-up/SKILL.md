@@ -30,7 +30,7 @@ For each merged branch, from outside its worktree:
 node <skill folder>/scripts/check-worktree.mjs <pull request number or branch>
 ```
 
-It takes the path from Git and stops when there is uncommitted work, a commit that exists only here, or a link that leads out of the worktree. Pass `--parent <folder>` when `Worktrees` names another folder. The script deletes nothing.
+This check is the only protection: `git worktree remove` follows links and deletes the files behind them without a word, with or without `--force`. The script takes the path from Git, also looks into ignored folders, and stops when there is uncommitted work, a commit that exists only here, or a link that leads out of the worktree. Pass `--parent <folder>` when `Worktrees` names another folder. The script deletes nothing.
 
 - **Blocked**: keep that worktree and its branch, and report the reason. Do not work around it.
 - **Ignored files are listed**: they are gone for good after the removal. Installed packages and build output can go. Local settings, data, notes and reports are named to the user first.
@@ -43,7 +43,7 @@ List the exact branches, local and remote, and the full path of each worktree. A
 
 Then, for each one, written out in full, without wildcards or variables:
 
-1. `git worktree remove "<path from step 2>"`, without `--force`: it can follow a link and delete the files behind it. If it refuses, report why and leave the folder.
+1. Run the check of step 2 again if anything ran in the worktree since, then `git worktree remove "<path it printed>"`. If Git refuses, report why and leave the folder; do not add `--force`.
 2. `git branch -d <branch>`. After a squash or rebase merge Git refuses; use `-D` only if step 2 found the branch at the commit that was merged.
 3. `git push origin --delete <branch>`, if the remote branch still exists.
 
