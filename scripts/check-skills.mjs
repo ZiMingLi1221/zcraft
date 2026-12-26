@@ -123,14 +123,14 @@ for (const file of files) {
   }
 }
 
-// 3. Bundled files must be reachable from SKILL.md.
+// 3. Bundled files must be mentioned in the skill. NOTICE.md does not count: it names sources, and no agent reads it.
 for (const skill of skills.values()) {
-  const text = walk(skill.dir).filter((file) => file.endsWith('.md')).map(read).join('\n')
+  const text = walk(skill.dir).filter((file) => file.endsWith('.md') && !file.endsWith(`${sep}NOTICE.md`)).map(read).join('\n')
   for (const file of walk(skill.dir)) {
     const name = relative(skill.dir, file).split(sep).join('/')
     if (name === 'SKILL.md' || name === 'NOTICE.md') continue
     const folder = `${dirname(name).split(sep).join('/')}/`
-    if (!text.includes(name) && !text.includes(`(${folder})`)) fail(file, 'is not mentioned in any Markdown file of its skill')
+    if (!text.includes(name) && !text.includes(`(${folder})`)) fail(file, 'is not mentioned in any Markdown file of its skill, NOTICE.md aside')
   }
 }
 

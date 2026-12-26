@@ -51,6 +51,10 @@ repo('no license', [[gc, (s) => s.replace('license: MIT\n', '')]], 'license: MIT
 repo('missing in the guide', [['docs/guide/06-docs-and-explain.md', (s) => s.replace('## `unravel`', '## Explaining')]], 'has no section for unravel')
 repo('link leaves folder', [[gc, add('[x](../../plan/blueprint/SKILL.md)')]], 'link leaves')
 repo('dead link', [[gc, add('[x](references/none.md)')]], 'does not exist')
+repo('bundled file named only in NOTICE.md', [
+  ['skills/explain/unravel/SKILL.md', (s) => s.replaceAll('references/diagrams.md', 'the diagram rules')],
+  ['skills/explain/unravel/NOTICE.md', add('Adapted: `references/diagrams.md`')],
+], 'references/diagrams.md: is not mentioned')
 repo('unknown skill call', [[gc, add('Call the Skill tool with "tdd"')]], 'not in this repository')
 repo('manual skill call', [[gc, add('Call the Skill tool with "setup-project"')]], 'manual skill')
 repo('call without fallback', [[gc, add('Call the Skill tool with "unravel"')]], 'without saying')
