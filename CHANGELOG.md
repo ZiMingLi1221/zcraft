@@ -31,6 +31,8 @@
 ### 新增
 
 - `unravel`：流程、結構和運作機制會附圖說明。工具能在回覆裡顯示圖就用圖，不能就用文字圖；一兩句話講得完的不畫。
+- `agent-code-review`：審查等級可由專案自訂。在 `project.md` 的 `## Review` 寫 `Levels`，本機審查就和 CI 用同一套等級；沒寫就照舊。
+- `setup-project`：`## Review` 多了選填的 `Levels`，記錄專案自己的審查等級。
 
 ### 修正
 

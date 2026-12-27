@@ -10,6 +10,8 @@ Headings, field labels and fixed values stay in English. The content is in the u
 | `nit` | Small and real, does not block | 3 |
 | `pre-existing` | Was there before this change, does not block | 5 |
 
+When `Levels` under `## Review` in `.claude/project.md` has a value other than `none`, its names, definitions and limits replace this table. Everything said here or in the skill about `important` then applies to each of its blocking levels, including the verdict and the finding sections. What is said about `nit` applies to the others, except that problems from before the change stay in the last line. If the definitions cannot be read, use this table and say so under `Not verified`.
+
 ## Fields of an `important` finding
 
 | Field | Content |

@@ -24,7 +24,13 @@
 | `nit` | 小問題，最多 3 條 | 不會 |
 | `pre-existing` | 改動前就有，最多 5 條 | 不會 |
 
-- 有還沒解決的 `important` 就是 `changes needed`，否則是 `pass`。沒跑完是 `no result`，不算通過。
+專案的 CI 審查已經有自己的等級時，在 `project.md` 的 `Review` 段落寫 `Levels`，本機審查就會改用同一套：
+
+```markdown
+- Levels: `must` and `should` block, `nit` does not; defined under `## Levels` in `.github/prompts/review.md`
+```
+
+- 有還沒解決的 `important`（或專案自訂的擋合併等級）就是 `changes needed`，否則是 `pass`。沒跑完是 `no result`，不算通過。
 - 結果只對審過的提交有效。之後又改了，再審時只看新差異、用到它的地方和還沒解決的問題。
 - 外部貢獻者的程式只讀不跑；要執行會先問你，因為那等於在你的電腦上跑陌生人的程式。
 - 只有你能決定不修，說「這條不修，因為…」就會記錄下來。
